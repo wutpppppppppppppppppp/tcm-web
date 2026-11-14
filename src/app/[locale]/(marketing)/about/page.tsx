@@ -1,10 +1,10 @@
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import Image from 'next/image';
+import Link from 'next/link';
 import tcm_bigbag from '@/public/assets/images/tcm-bigbag.jpg';
 import tcm_graphite from '@/public/assets/images/tcm-graphite.jpg';
 import tcm_talcum from '@/public/assets/images/tcm-talcum.jpg';
 import tcm_woodenpallet from '@/public/assets/images/tcm-woodenpallet.jpg';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
-import Image from 'next/image';
-import Link from 'next/link';
 
 type IAboutProps = {
   params: Promise<{ slug: string; locale: string }>;

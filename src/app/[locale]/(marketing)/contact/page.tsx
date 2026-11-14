@@ -1,9 +1,9 @@
-import warehouse2 from '@/public/assets/images/tcm-warehouse2.jpg';
-import warehouse3 from '@/public/assets/images/tcm-warehouse3.jpg';
-import warehouse4 from '@/public/assets/images/tcm-warehouse4.jpg';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Image from 'next/image';
 import Link from 'next/link';
+import warehouse2 from '@/public/assets/images/tcm-warehouse2.jpg';
+import warehouse3 from '@/public/assets/images/tcm-warehouse3.jpg';
+import warehouse4 from '@/public/assets/images/tcm-warehouse4.jpg';
 
 type IContactProps = {
   params: Promise<{ slug: string; locale: string }>;

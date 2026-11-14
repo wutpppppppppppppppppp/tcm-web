@@ -1,11 +1,11 @@
 'use client';
 
-import banner_1 from '@/public/assets/images/banner-1.png';
-import banner_2 from '@/public/assets/images/banner-2.png';
 import Image from 'next/image';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Autoplay, Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import banner_1 from '@/public/assets/images/banner-1.png';
+import banner_2 from '@/public/assets/images/banner-2.png';
 
 import 'swiper/css';
 import 'swiper/css/navigation';

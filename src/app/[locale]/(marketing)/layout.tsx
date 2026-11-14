@@ -1,8 +1,8 @@
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import Navbar from '@/components/Navbar';
 import { BaseTemplate } from '@/templates/BaseTemplate';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 export default async function Layout(props: {
   children: React.ReactNode;

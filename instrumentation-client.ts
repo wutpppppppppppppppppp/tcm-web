@@ -3,7 +3,6 @@
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 
 import * as Sentry from '@sentry/nextjs';
-import * as Spotlight from '@spotlightjs/spotlight';
 
 Sentry.init({
   // Sentry DSN
@@ -17,6 +16,8 @@ Sentry.init({
       maskAllText: true,
       blockAllMedia: true,
     }),
+    // Forwards browser events to the local Spotlight sidecar (`npm run dev:spotlight`).
+    ...(process.env.NODE_ENV === 'development' ? [Sentry.spotlightBrowserIntegration()] : []),
   ],
 
   // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
@@ -37,7 +38,3 @@ Sentry.init({
 // Instruments App Router navigations so client-side route changes are traced.
 // Required from v9 onwards; without it, navigation spans are missing.
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
-
-if (process.env.NODE_ENV === 'development') {
-  Spotlight.init();
-}
