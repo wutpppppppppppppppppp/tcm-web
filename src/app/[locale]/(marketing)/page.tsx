@@ -1,12 +1,13 @@
-import LandingSwiper from '@/components/LandingSwiper';
-import LineIcon from '@/components/LineIcon';
-import ProductSwiper from '@/components/ProductSwiper';
-import tcm_warehouse from '@/public/assets/images/tcm-warehouse.jpg';
-import placeholder from '@/public/placeholder.png';
-import logo from '@/public/solid.webp';
 import { Currency, Email, Events, PhoneFilled, Shuttle, Store } from '@carbon/icons-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Image from 'next/image';
+import LandingSwiper from '@/components/LandingSwiper';
+import LineIcon from '@/components/LineIcon';
+import ProductSwiper from '@/components/ProductSwiper';
+import { profileImages } from '@/libs/CatalogImages';
+import tcm_warehouse from '@/public/assets/images/tcm-warehouse.jpg';
+import placeholder from '@/public/placeholder.png';
+import logo from '@/public/solid.webp';
 
 type IIndexProps = {
   params: Promise<{ locale: string }>;
@@ -172,7 +173,7 @@ export default async function Index(props: IIndexProps) {
           <hr className="w-10 border-t-2 border-black"></hr>
         </h1>
         <div className="flex w-full justify-center">
-          <ProductSwiper translations={translations_c} locale={locale} />
+          <ProductSwiper translations={translations_c} locale={locale} profileImages={profileImages()} />
         </div>
       </section>
 

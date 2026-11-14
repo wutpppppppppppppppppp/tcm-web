@@ -1,12 +1,12 @@
 'use client';
 
 import type { SlugKeys } from '@/constants/CatalogList';
-import { CATALOG_LIST } from '@/constants/CatalogList';
 import Link from 'next/link';
-import React, { useEffect, useState } from 'react';
-
+import { useEffect, useState } from 'react';
 import { Navigation } from 'swiper/modules';
+
 import { Swiper, SwiperSlide } from 'swiper/react';
+import { CATALOG_LIST } from '@/constants/CatalogList';
 import { CatalogCard } from './CatalogCard';
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -16,9 +16,10 @@ type ClientComponentProps = {
   translations: Record<string, string>;
   params?: Promise<{ locale: string }>;
   locale: string;
+  profileImages: Record<SlugKeys, string>;
 };
 
-export default function ProductSwiper({ translations, params, locale }: ClientComponentProps) {
+export default function ProductSwiper({ translations, params, locale, profileImages }: ClientComponentProps) {
   const c = (key: string) => translations[key] || key;
   const [resolvedLocale, setResolvedLocale] = useState<string | null>(locale || null);
 
@@ -52,7 +53,7 @@ export default function ProductSwiper({ translations, params, locale }: ClientCo
             href={`/catalog/${index}`}
             className="product"
           >
-            <CatalogCard title={c(`${index}` as `${SlugKeys}`)} locale={locale} imgPath={index} />
+            <CatalogCard title={c(`${index}` as `${SlugKeys}`)} locale={locale} imgSrc={profileImages[index]} />
           </Link>
         </SwiperSlide>
       ))}

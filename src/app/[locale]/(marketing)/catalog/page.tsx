@@ -1,9 +1,10 @@
-import type { SlugKeys } from '@/constants/CatalogList';
 import type { Metadata } from 'next';
-import { CatalogCard } from '@/components/CatalogCard';
-import { CATALOG_LIST } from '@/constants/CatalogList';
+import type { SlugKeys } from '@/constants/CatalogList';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
+import { CatalogCard } from '@/components/CatalogCard';
+import { CATALOG_LIST } from '@/constants/CatalogList';
+import { profileImageFor } from '@/libs/CatalogImages';
 
 type ICatalogProps = {
   params: Promise<{ locale: string }>;
@@ -51,7 +52,7 @@ export default async function Portfolio(props: ICatalogProps) {
               href={`/catalog/${index}`}
               className="product"
             >
-              <CatalogCard title={t(`${index}.name` as `${SlugKeys}.name`)} locale={locale} imgPath={index} />
+              <CatalogCard title={t(`${index}.name` as `${SlugKeys}.name`)} locale={locale} imgSrc={profileImageFor(index)} />
             </Link>
           ))}
         </div>

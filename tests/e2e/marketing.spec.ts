@@ -16,28 +16,10 @@ const PAGES = ['/', '/about', '/contact', '/catalog'] as const;
 
 /**
  * Assets referenced by the app that do not exist, and so fail on every request.
- * These are pre-existing defects, not regressions:
- *
- * - the sized favicons and apple-touch icon are served from the `public/` root
- *   (`/favicon-32x32.png`) but referenced under `/assets/`
- * - the preloaded font lives in the repo-root `fonts/` directory, which is not
- *   web-served; `next/font/local` bundles it correctly, so only the preload
- *   hint is broken
- * - three catalog products have no `_Profile.png`, so `next/image` 400s on them
- *
- * Listed here so the suite still fails on any *new* broken asset. Remove
- * entries as the underlying paths are fixed.
+ * Empty now that every previously baselined path has been fixed; it stays so a
+ * future defect can be baselined deliberately rather than by loosening checks.
  */
-const KNOWN_MISSING_ASSETS = [
-  '/assets/favicon-16x16.png',
-  '/assets/favicon-32x32.png',
-  '/assets/favicon-48x48.png',
-  '/assets/tcm-icon.png',
-  '/fonts/Anuphan-VariableFont_wght.ttf',
-  '/assets/images/Ceramic_Profile.png',
-  '/assets/images/Food_chemical_Profile.png',
-  '/assets/images/Swimming_pool_Profile.png',
-];
+const KNOWN_MISSING_ASSETS: string[] = [];
 
 /**
  * `@vercel/analytics` and `@vercel/speed-insights` are injected by the Vercel
