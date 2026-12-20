@@ -6,6 +6,10 @@ import tcm_graphite from '@/public/assets/images/tcm-graphite.jpg';
 import tcm_talcum from '@/public/assets/images/tcm-talcum.jpg';
 import tcm_woodenpallet from '@/public/assets/images/tcm-woodenpallet.jpg';
 
+// Each photo fills the content width of its `section`, capped by the global
+// section max-widths and the 1rem gutter below `lg`.
+const SECTION_IMAGE_SIZES = '(min-width: 1024px) 1024px, (min-width: 768px) 736px, (min-width: 640px) 608px, calc(100vw - 2rem)';
+
 type IAboutProps = {
   params: Promise<{ slug: string; locale: string }>;
 };
@@ -41,7 +45,7 @@ export default async function About(props: IAboutProps) {
         <div className="flex flex-col items-center">
           <h2>{t('meta_description')}</h2>
           <p className="text-justify">{t('about_paragraph')}</p>
-          <Image className="mb-2" src={tcm_bigbag} alt="สารเคมี" title="สารเคมี" placeholder="blur" />
+          <Image className="mb-2" src={tcm_bigbag} alt="สารเคมี" title="สารเคมี" placeholder="blur" sizes={SECTION_IMAGE_SIZES} preload fetchPriority="high" />
           <Link href="/" className="about">{t('index.meta_title')}</Link>
           <Link href="/" className="about">{t('index.meta_description')}</Link>
         </div>
@@ -110,7 +114,7 @@ export default async function About(props: IAboutProps) {
               {t('product.description_three')}
             </li>
           </ul>
-          <Image className="mb-2" src={tcm_talcum} alt="Talcum" title="Talcum" placeholder="blur" />
+          <Image className="mb-2" src={tcm_talcum} alt="Talcum" title="Talcum" placeholder="blur" sizes={SECTION_IMAGE_SIZES} />
           <ul>
             <li>
               {t('product.category_one')}
@@ -134,7 +138,7 @@ export default async function About(props: IAboutProps) {
               {t('product.category_seven')}
             </li>
           </ul>
-          <Image className="mb-2" src={tcm_graphite} alt="Graphite" title="Graphite" placeholder="blur" />
+          <Image className="mb-2" src={tcm_graphite} alt="Graphite" title="Graphite" placeholder="blur" sizes={SECTION_IMAGE_SIZES} />
           <ul>
             <li className="font-bold">
               {t('product.product_one')}
@@ -173,7 +177,7 @@ export default async function About(props: IAboutProps) {
               </span>
             </li>
           </ul>
-          <Image className="mb-2" src={tcm_woodenpallet} alt="WoodenPallet" title="WoodenPallet" placeholder="blur" />
+          <Image className="mb-2" src={tcm_woodenpallet} alt="WoodenPallet" title="WoodenPallet" placeholder="blur" sizes={SECTION_IMAGE_SIZES} />
           <p className="text-justify font-bold">
             {t('about_service_title')}
             <span className="font-normal">{t('about_service_description')}</span>

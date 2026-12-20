@@ -106,6 +106,8 @@ export default async function Index(props: IIndexProps) {
             width={140}
             height={140}
             className="mb-10 opacity-90 brightness-0 invert"
+            preload
+            fetchPriority="high"
           />
           <h1 className="text-shadow mb-2 text-xl text-white">{t('banner_one_topic')}</h1>
           <h1 className="text-shadow mb-4 text-xl text-white">
@@ -185,7 +187,7 @@ export default async function Index(props: IIndexProps) {
             <p>{t(`section_five_description_two`)}</p>
             <p className="font-bold">{t(`section_five_description_three`)}</p>
           </div>
-          <Image className="w-[34.6875rem]" src={tcm_warehouse} alt="โกดัง" title="โกดัง" placeholder="blur" />
+          <Image className="w-[34.6875rem]" src={tcm_warehouse} alt="โกดัง" title="โกดัง" placeholder="blur" sizes="(min-width: 640px) 555px, calc(100vw - 5rem)" />
         </div>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120">
           <defs>
@@ -212,6 +214,7 @@ export default async function Index(props: IIndexProps) {
                 className="h-auto w-full"
                 width={320}
                 height={320}
+                sizes="(min-width: 640px) 240px, calc(100vw - 2rem)"
                 title={`section_six_${item}_title_en`}
                 placeholder="blur"
                 blurDataURL={placeholder.src}

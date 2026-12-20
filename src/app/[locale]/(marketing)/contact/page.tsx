@@ -5,6 +5,9 @@ import warehouse2 from '@/public/assets/images/tcm-warehouse2.jpg';
 import warehouse3 from '@/public/assets/images/tcm-warehouse3.jpg';
 import warehouse4 from '@/public/assets/images/tcm-warehouse4.jpg';
 
+// Full content width when stacked; a third of the section once the photos sit in a row from `sm`.
+const PHOTO_SIZES = '(min-width: 1024px) 331px, (min-width: 768px) 235px, (min-width: 640px) 192px, calc(100vw - 2rem)';
+
 type IContactProps = {
   params: Promise<{ slug: string; locale: string }>;
 };
@@ -104,6 +107,7 @@ export default async function Contact(props: IContactProps) {
             <Image
               src={warehouse2}
               alt={t('contact_info.name.value')}
+              sizes={PHOTO_SIZES}
             />
             <p className="flex items-center justify-center bg-gray-100 py-4 text-center">{t('image.title1')}</p>
           </div>
@@ -111,6 +115,7 @@ export default async function Contact(props: IContactProps) {
             <Image
               src={warehouse3}
               alt={t('contact_info.name.value')}
+              sizes={PHOTO_SIZES}
             />
             <p className="flex items-center justify-center bg-gray-100 py-4 text-center">{t('image.title2')}</p>
           </div>
@@ -118,6 +123,7 @@ export default async function Contact(props: IContactProps) {
             <Image
               src={warehouse4}
               alt={t('contact_info.name.value')}
+              sizes={PHOTO_SIZES}
             />
             <p className="flex items-center justify-center bg-gray-100 py-4 text-center">{t('image.title3')}</p>
           </div>
