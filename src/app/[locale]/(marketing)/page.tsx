@@ -1,10 +1,13 @@
 import { Currency, Email, Events, PhoneFilled, Shuttle, Store } from '@carbon/icons-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Image from 'next/image';
+import Link from 'next/link';
+import { CatalogCard } from '@/components/CatalogCard';
 import LandingSwiper from '@/components/LandingSwiper';
 import LineIcon from '@/components/LineIcon';
 import ProductSwiper from '@/components/ProductSwiper';
-import { profileImages } from '@/libs/CatalogImages';
+import { CATALOG_LIST } from '@/constants/CatalogList';
+import { profileImageFor } from '@/libs/CatalogImages';
 import tcm_warehouse from '@/public/assets/images/tcm-warehouse.jpg';
 import placeholder from '@/public/placeholder.png';
 import logo from '@/public/solid.webp';
@@ -175,7 +178,16 @@ export default async function Index(props: IIndexProps) {
           <hr className="w-10 border-t-2 border-black"></hr>
         </h1>
         <div className="flex w-full justify-center">
-          <ProductSwiper translations={translations_c} locale={locale} profileImages={profileImages()} />
+          <ProductSwiper
+            slides={CATALOG_LIST.map(slug => ({
+              key: slug,
+              content: (
+                <Link href={`/catalog/${slug}`} className="product">
+                  <CatalogCard title={translations_c[slug]} locale={locale} imgSrc={profileImageFor(slug)} />
+                </Link>
+              ),
+            }))}
+          />
         </div>
       </section>
 
