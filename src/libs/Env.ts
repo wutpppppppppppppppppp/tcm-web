@@ -5,7 +5,6 @@ import { z } from 'zod';
 export const Env = createEnv({
   server: {
     DATABASE_URL: z.string().optional(),
-    LOGTAIL_SOURCE_TOKEN: z.string().optional(),
   },
   client: {
     NEXT_PUBLIC_APP_URL: z.string().optional(),
@@ -16,7 +15,6 @@ export const Env = createEnv({
   // You need to destructure all the keys manually
   runtimeEnv: {
     DATABASE_URL: process.env.DATABASE_URL,
-    LOGTAIL_SOURCE_TOKEN: process.env.LOGTAIL_SOURCE_TOKEN,
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
     NODE_ENV: process.env.NODE_ENV,
   },
