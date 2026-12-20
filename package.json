@@ -26,7 +26,7 @@
     "@carbon/icons-react": "^11.94.0",
     "@logtail/pino": "^0.6.1",
     "@sentry/nextjs": "^11.28.0",
-    "@spotlightjs/spotlight": "^4.12.2",
+    "@spotlightjs/spotlight": "^5.0.0",
     "@t3-oss/env-nextjs": "^0.13.11",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
