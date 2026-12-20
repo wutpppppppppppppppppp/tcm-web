@@ -1,7 +1,5 @@
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { Suspense } from 'react';
-import Loading from '@/components/Loading';
 import { AppConfig } from '@/utils/AppConfig';
 
 // Resolved once per server instance rather than on every render.
@@ -40,9 +38,7 @@ export const BaseTemplate = (props: {
         </ul>
       </nav>
 
-      <Suspense fallback={<><Loading height="h-[calc(100vh-4rem)]" /></>}>
-        <main className="w-full">{props.children}</main>
-      </Suspense>
+      <main className="w-full">{props.children}</main>
 
       <footer className="border-t border-gray-300 py-8 text-center text-sm md:text-base">
         {`© Copyright ${COPYRIGHT_YEAR} ${AppConfig.name}. `}

@@ -1,5 +1,3 @@
-import type { SlugKeys } from '@/constants/CatalogList';
-import { CATALOG_LIST } from '@/constants/CatalogList';
 import { checkFileExists } from '@/utils/checkFileExists';
 
 export const PLACEHOLDER_IMAGE = '/placeholder.png';
@@ -17,9 +15,6 @@ export const profileImageFor = (slug: string): string => {
 
   return checkFileExists(imagePath) ? imagePath : PLACEHOLDER_IMAGE;
 };
-
-export const profileImages = (): Record<SlugKeys, string> =>
-  Object.fromEntries(CATALOG_LIST.map(slug => [slug, profileImageFor(slug)])) as Record<SlugKeys, string>;
 
 /**
  * Gallery images for a product detail page, numbered `<slug>_1` to `<slug>_3`
