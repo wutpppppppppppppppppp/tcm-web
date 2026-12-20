@@ -13,7 +13,6 @@ A production-ready Next.js catalog website with built-in authentication and moni
 - 📝 Logging with Pino.js
 - 🔍 Error monitoring with Sentry
 - ☂️ Code coverage with Codecov
-- 🔐 Security with Arcjet
 
 ## Getting Started
 

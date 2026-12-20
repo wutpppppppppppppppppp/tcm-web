@@ -22,7 +22,6 @@
     "prepare": "husky"
   },
   "dependencies": {
-    "@arcjet/next": "^1.17.0",
     "@carbon/icons-react": "^11.94.0",
     "@logtail/pino": "^0.6.1",
     "@sentry/nextjs": "^11.28.0",
