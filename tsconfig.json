@@ -15,8 +15,8 @@
     "noImplicitAny": true,
     "noImplicitReturns": true,
     "noImplicitThis": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
+    // Unused locals and parameters are left to ESLint (unused-imports/no-unused-vars):
+    // as compiler options they also fail the build on Next's generated .next/types.
     "allowUnreachableCode": false,
     "noFallthroughCasesInSwitch": true,
 
