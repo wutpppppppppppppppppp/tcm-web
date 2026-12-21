@@ -18,10 +18,6 @@ export default defineConfig({
       },
     },
     globals: true, // This is needed by @testing-library to be cleaned up after each test
-    coverage: {
-      include: ['src/**/*'],
-      exclude: ['src/**/*.stories.{js,jsx,ts,tsx}', '**/*.d.ts'],
-    },
     setupFiles: ['./vitest-setup.ts'],
     env: loadEnv('', process.cwd(), ''),
     // `environmentMatchGlobs` was removed in Vitest 4; projects replace it.

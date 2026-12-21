@@ -8,9 +8,6 @@
 # Database
 *.db
 
-# testing
-/coverage
-
 # storybook
 storybook-static
 *storybook.log
