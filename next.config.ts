@@ -21,6 +21,5 @@ export default bundleAnalyzer(
       // The smallest image rendered is 100px wide, so 16-96 are never picked.
       imageSizes: [128, 256, 384],
     },
-    serverExternalPackages: ['@electric-sql/pglite'],
   }),
 );
