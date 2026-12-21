@@ -58,7 +58,7 @@
     "commitizen": "^4.3.2",
     "cross-env": "^10.1.0",
     "cssnano": "^9.9.0",
-    "eslint": "^9.39.5",
+    "eslint": "^10.17.0",
     "eslint-plugin-format": "^2.0.1",
     "eslint-plugin-jest-dom": "^5.12.4",
     "eslint-plugin-jsx-a11y": "^6.10.2",
