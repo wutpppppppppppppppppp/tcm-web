@@ -88,7 +88,10 @@ node scripts/optimize-images.mjs
 
 ## Checks before merging
 
-CI runs these on every pull request; run them locally first:
+GitHub Actions CI is switched off (`gh workflow enable CI` turns it back on). Vercel's
+build is the only check on a pull request, so these run on your machine instead: lint and
+types on every commit, unit and e2e tests on every `git push` (`git push --no-verify`
+skips them).
 
 ```sh
 npm run lint          # ESLint (npm run lint:fix fixes most issues)

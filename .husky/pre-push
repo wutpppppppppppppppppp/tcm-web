@@ -1,0 +1,4 @@
+#!/bin/sh
+# GitHub Actions CI is disabled, so the tests run here instead. Vercel's build
+# still gates deploys; lint and check-types already run in pre-commit.
+cd "$(dirname "$0")/.." && npm run test && npm run test:e2e
