@@ -21,6 +21,8 @@ Next.js App Router marketing site for Thai Chemical Marketing Co., Ltd., deploye
 - `npm run test` — vitest unit tests, `src/**/*.test.ts(x)`
 - `npm run test:e2e` — Playwright smoke tests over the marketing routes, `tests/e2e/*.spec.ts`
 
+**GitHub Actions CI is disabled** (`gh workflow disable CI`; `CI.yml` is kept so `gh workflow enable CI` restores it). Vercel's build is the only check a pull request gets, so the husky hooks carry the rest: `pre-commit` runs eslint and `check-types`, `pre-push` runs `test` and `test:e2e`. Do not bypass them with `--no-verify` to get a push through.
+
 The e2e suite builds and starts a production server itself. In CI the build already happened, so `PLAYWRIGHT_SKIP_BUILD=1` makes it reuse that build instead of paying twice.
 
 `tsconfig.json` **excludes** `**/*.spec.ts`, so Playwright specs are linted but not type-checked. Bear that in mind when editing them.
