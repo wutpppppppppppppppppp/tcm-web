@@ -1,12 +1,12 @@
-import type { SlugKeys } from '@/constants/CatalogList';
 import type { Metadata } from 'next';
+import type { SlugKeys } from '@/constants/CatalogList';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import ImageSlider from '@/components/ImageSlider';
 import { SocialBtn } from '@/components/SocialBtn';
 import { CATALOG_LIST } from '@/constants/CatalogList';
+import { galleryImagesFor } from '@/libs/CatalogImages';
 import { getCatalogTranslation } from '@/libs/getCatalogProductMeta';
 import { routing } from '@/libs/i18nNavigation';
-import { checkFileExists } from '@/utils/checkFileExists';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 type ProductDetailProps = {
   params: Promise<{ slug: string; locale: string }>;
@@ -39,9 +39,8 @@ export async function generateMetadata(props: ProductDetailProps): Promise<Metad
       type: 'website',
       images: [
         {
-          url: `https://thaichemicalmarketing.com/assets/images/${encodeURIComponent(slug)}_1.jpeg`,
-          width: 1200,
-          height: 630,
+          // Resolved against `metadataBase` from the root layout.
+          url: galleryImagesFor(slug)[0]!,
           alt: product?.meta_title ?? catalog.meta_title,
         },
       ],
@@ -56,14 +55,7 @@ export default async function ProductDetail(props: ProductDetailProps) {
     locale,
     namespace: 'Catalog',
   });
-  const maxImages = 3; // Maximum number of expected images
-  const images = Array.from({ length: maxImages }, (_, index) => {
-    const imagePath = `/assets/images/${slug}_${index + 1}.jpeg`;
-    return checkFileExists(imagePath) ? imagePath : null;
-  }).filter(Boolean) as string[]; // Remove `null` values
-
-  // Fallback: If no valid images are found, use a placeholder
-  const validImages = images.length > 0 ? images : ['/placeholder.png'];
+  const validImages = galleryImagesFor(slug);
   return (
     <>
       <section className="mx-auto">

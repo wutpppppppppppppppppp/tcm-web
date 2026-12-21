@@ -1,12 +1,16 @@
-import LandingSwiper from '@/components/LandingSwiper';
-import LineIcon from '@/components/LineIcon';
-import ProductSwiper from '@/components/ProductSwiper';
-import tcm_warehouse from '@/public/assets/images/tcm-warehouse.jpg';
-import placeholder from '@/public/placeholder.png';
-import logo from '@/public/solid.webp';
 import { Currency, Email, Events, PhoneFilled, Shuttle, Store } from '@carbon/icons-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Image from 'next/image';
+import Link from 'next/link';
+import { CatalogCard } from '@/components/CatalogCard';
+import LandingSwiper from '@/components/LandingSwiper';
+import LineIcon from '@/components/LineIcon';
+import ProductSwiper from '@/components/ProductSwiper';
+import { CATALOG_LIST } from '@/constants/CatalogList';
+import { profileImageFor } from '@/libs/CatalogImages';
+import tcm_warehouse from '@/public/assets/images/tcm-warehouse.jpg';
+import placeholder from '@/public/placeholder.png';
+import logo from '@/public/solid.webp';
 
 type IIndexProps = {
   params: Promise<{ locale: string }>;
@@ -105,6 +109,8 @@ export default async function Index(props: IIndexProps) {
             width={140}
             height={140}
             className="mb-10 opacity-90 brightness-0 invert"
+            preload
+            fetchPriority="high"
           />
           <h1 className="text-shadow mb-2 text-xl text-white">{t('banner_one_topic')}</h1>
           <h1 className="text-shadow mb-4 text-xl text-white">
@@ -172,7 +178,16 @@ export default async function Index(props: IIndexProps) {
           <hr className="w-10 border-t-2 border-black"></hr>
         </h1>
         <div className="flex w-full justify-center">
-          <ProductSwiper translations={translations_c} locale={locale} />
+          <ProductSwiper
+            slides={CATALOG_LIST.map(slug => ({
+              key: slug,
+              content: (
+                <Link href={`/catalog/${slug}`} className="product">
+                  <CatalogCard title={translations_c[slug]} locale={locale} imgSrc={profileImageFor(slug)} />
+                </Link>
+              ),
+            }))}
+          />
         </div>
       </section>
 
@@ -184,7 +199,7 @@ export default async function Index(props: IIndexProps) {
             <p>{t(`section_five_description_two`)}</p>
             <p className="font-bold">{t(`section_five_description_three`)}</p>
           </div>
-          <Image className="w-[34.6875rem]" src={tcm_warehouse} alt="โกดัง" title="โกดัง" placeholder="blur" />
+          <Image className="w-[34.6875rem]" src={tcm_warehouse} alt="โกดัง" title="โกดัง" placeholder="blur" sizes="(min-width: 640px) 555px, calc(100vw - 5rem)" />
         </div>
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120">
           <defs>
@@ -211,6 +226,7 @@ export default async function Index(props: IIndexProps) {
                 className="h-auto w-full"
                 width={320}
                 height={320}
+                sizes="(min-width: 640px) 240px, calc(100vw - 2rem)"
                 title={`section_six_${item}_title_en`}
                 placeholder="blur"
                 blurDataURL={placeholder.src}

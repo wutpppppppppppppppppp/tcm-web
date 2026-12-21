@@ -15,8 +15,8 @@
     "noImplicitAny": true,
     "noImplicitReturns": true,
     "noImplicitThis": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
+    // Unused locals and parameters are left to ESLint (unused-imports/no-unused-vars):
+    // as compiler options they also fail the build on Next's generated .next/types.
     "allowUnreachableCode": false,
     "noFallthroughCasesInSwitch": true,
 
@@ -31,7 +31,7 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
 
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "noEmit": true,
     "isolatedModules": true,
     "incremental": true,
@@ -40,7 +40,6 @@
     "types": ["vitest/globals"],
 
     // Path aliases
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"],
       "@/public/*": ["./public/*"]
@@ -63,8 +62,8 @@
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
-    ".storybook/*.ts",
     ".next/types/**/*.ts",
-    "**/*.mts"
+    "**/*.mts",
+    ".next/dev/types/**/*.ts"
   ]
 }

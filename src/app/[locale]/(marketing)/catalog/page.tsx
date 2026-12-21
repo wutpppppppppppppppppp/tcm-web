@@ -1,9 +1,10 @@
-import type { SlugKeys } from '@/constants/CatalogList';
 import type { Metadata } from 'next';
-import { CatalogCard } from '@/components/CatalogCard';
-import { CATALOG_LIST } from '@/constants/CatalogList';
+import type { SlugKeys } from '@/constants/CatalogList';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
+import { CatalogCard } from '@/components/CatalogCard';
+import { CATALOG_LIST } from '@/constants/CatalogList';
+import { profileImageFor } from '@/libs/CatalogImages';
 
 type ICatalogProps = {
   params: Promise<{ locale: string }>;
@@ -45,13 +46,21 @@ export default async function Portfolio(props: ICatalogProps) {
           <hr className="w-10 border-t-2 border-black"></hr>
         </h1>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {CATALOG_LIST.map(index => (
+          {CATALOG_LIST.map((index, position) => (
             <Link
               key={index}
               href={`/catalog/${index}`}
               className="product"
             >
-              <CatalogCard title={t(`${index}.name` as `${SlugKeys}.name`)} locale={locale} imgPath={index} />
+              <CatalogCard
+                title={t(`${index}.name` as `${SlugKeys}.name`)}
+                locale={locale}
+                imgSrc={profileImageFor(index)}
+                // Two columns below `sm`, so a card is about half the viewport.
+                sizes="(min-width: 640px) 250px, 50vw"
+                // The first row is above the fold on every breakpoint.
+                preload={position < 2}
+              />
             </Link>
           ))}
         </div>

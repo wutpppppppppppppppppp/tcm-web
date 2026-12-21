@@ -1,20 +1,35 @@
-'use client';
+import Image from 'next/image';
+import React from 'react';
 import placeholder from '@/public/placeholder.png';
-import Image, { type StaticImageData } from 'next/image';
-import React, { useState } from 'react';
 
 type CatalogCardProps = {
   title: string;
   locale: string;
-  imgPath: string;
+  // Resolved on the server by `profileImageFor`, which already falls back to
+  // the placeholder when a product has no image.
+  imgSrc: string;
+  // The image is at most 250px wide; pages where it renders narrower say so.
+  sizes?: string;
+  preload?: boolean;
 };
 
 export const CatalogCard: React.FC<CatalogCardProps> = (props: CatalogCardProps) => {
   const buttonText = props.locale === 'th' ? 'แสดงรายละเอียด' : 'View Details';
-  const [imgSrc, setImgSrc] = useState<string | StaticImageData>(`/assets/images/${props.imgPath}_Profile.png`);
   return (
     <div className="flex h-full flex-col items-center border-2">
-      <Image src={imgSrc} width={250} height={250} className="p-4" alt={props.title} title={props.title} placeholder="blur" blurDataURL={placeholder.src} onError={() => setImgSrc(placeholder)} />
+      <Image
+        src={props.imgSrc}
+        width={250}
+        height={250}
+        sizes={props.sizes ?? '250px'}
+        preload={props.preload}
+        fetchPriority={props.preload ? 'high' : 'auto'}
+        className="p-4"
+        alt={props.title}
+        title={props.title}
+        placeholder="blur"
+        blurDataURL={placeholder.src}
+      />
       <h3 className="mb-2 text-pretty px-2 text-center font-extrabold">{props.title}</h3>
       <button
         type="button"

@@ -1,8 +1,9 @@
-import Loading from '@/components/Loading';
-import { AppConfig } from '@/utils/AppConfig';
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
-import { Suspense } from 'react';
+import { AppConfig } from '@/utils/AppConfig';
+
+// Resolved once per server instance rather than on every render.
+const COPYRIGHT_YEAR = new Date().getFullYear();
 
 export const BaseTemplate = (props: {
   leftNav: React.ReactNode;
@@ -37,12 +38,10 @@ export const BaseTemplate = (props: {
         </ul>
       </nav>
 
-      <Suspense fallback={<><Loading height="h-[calc(100vh-4rem)]" /></>}>
-        <main className="w-full">{props.children}</main>
-      </Suspense>
+      <main className="w-full">{props.children}</main>
 
       <footer className="border-t border-gray-300 py-8 text-center text-sm md:text-base">
-        {`© Copyright ${new Date().getFullYear()} ${AppConfig.name}. `}
+        {`© Copyright ${COPYRIGHT_YEAR} ${AppConfig.name}. `}
         {/*
            * PLEASE READ THIS SECTION
            * I'm an indie maker with limited resources and funds, I'll really appreciate if you could have a link to my website.

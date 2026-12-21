@@ -1,7 +1,7 @@
-import LineQR from '@/public/assets/images/line_qr.png';
 import { Earth, Email, LocationCompany, PhoneFilled } from '@carbon/icons-react';
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
+import LineQR from '@/public/assets/images/line_qr.png';
 
 export const Footer = async () => {
   const t = await getTranslations('Footer');
