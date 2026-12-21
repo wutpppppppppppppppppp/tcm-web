@@ -8,7 +8,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    # One PR per group below. A higher limit only ever admitted the ungrouped
+    # majors that are now ignored.
+    open-pull-requests-limit: 2
     groups:
       # Transitive and dev-tooling churn: the bulk of the noise, and safe to
       # review as a single lockfile diff.
@@ -24,9 +26,26 @@ updates:
         update-types:
           - minor
           - patch
-    # Majors are deliberately left ungrouped: each one gets its own PR, because
-    # each one needs its own migration and its own verification.
+    # Majors are not proposed at all; upgrade them by hand, deliberately. Left
+    # to dependabot, each one arrived as its own PR the moment it was released,
+    # usually before the ecosystem around it had caught up: eslint 10 ahead of
+    # eslint-plugin-jsx-a11y, typescript 7 ahead of typescript-eslint,
+    # commitizen 6 ahead of @commitlint/cz-commitlint. Those PRs could not
+    # land, and each one still cost a Vercel preview build to find out. A major
+    # needs its own migration and its own verification, so it starts when that
+    # work is scheduled, not when a release lands.
+    #
+    # This also holds @types/node on the major of the Node floor (engines.node,
+    # >=22), so the types never offer APIs the oldest supported runtime lacks.
+    # Move it together with the floor, not ahead of it.
+    ignore:
+      - dependency-name: '*'
+        update-types:
+          - version-update:semver-major
 
+  # Action majors are kept: they are mostly runtime moves (node20 to node24)
+  # that need no change in the workflow, and they arrive as one grouped PR a
+  # month rather than one each.
   - package-ecosystem: github-actions
     directory: /
     schedule:
