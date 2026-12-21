@@ -13,9 +13,11 @@ const SLIDE_SIZES = '(min-width: 1152px) 384px, (min-width: 768px) 33vw, (min-wi
 
 type ImageSliderProps = {
   images: string[];
+  // What the photos show, e.g. the product name.
+  alt: string;
 };
 
-export default function ImageSlider({ images }: ImageSliderProps) {
+export default function ImageSlider({ images, alt }: ImageSliderProps) {
   return (
     <Swiper
       spaceBetween={30}
@@ -23,6 +25,7 @@ export default function ImageSlider({ images }: ImageSliderProps) {
       autoplay={{
         delay: 2500,
         disableOnInteraction: false,
+        pauseOnMouseEnter: true,
       }}
       pagination={{
         clickable: true,
@@ -35,7 +38,7 @@ export default function ImageSlider({ images }: ImageSliderProps) {
         <SwiperSlide key={image} className="my-auto">
           <Image
             src={image}
-            alt={`Slide ${index + 1}`}
+            alt={images.length > 1 ? `${alt} (${index + 1}/${images.length})` : alt}
             className="h-auto w-full"
             width={300}
             height={300}

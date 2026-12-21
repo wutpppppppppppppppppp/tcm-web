@@ -30,13 +30,14 @@ export const CatalogCard: React.FC<CatalogCardProps> = (props: CatalogCardProps)
         placeholder="blur"
         blurDataURL={placeholder.src}
       />
-      <h3 className="mb-2 text-pretty px-2 text-center font-extrabold">{props.title}</h3>
-      <button
-        type="button"
-        className="hidden h-10 place-self-stretch border border-[#42C5AB] bg-gradient-to-l from-[#1A1C57] to-[#42C5AB] font-normal text-white hover:from-white hover:to-white hover:text-[#42C5AB] md:block"
+      <h2 className="mb-2 text-pretty px-2 text-center text-base font-extrabold">{props.title}</h2>
+      {/* The whole card is the link, so this only looks like a button: a real
+          one inside an anchor is invalid and announced twice. */}
+      <span
+        className="hidden h-10 place-content-center place-self-stretch border border-[#42C5AB] bg-gradient-to-l from-[#1A1C57] to-[#42C5AB] font-normal text-white hover:from-white hover:to-white hover:text-[#1B7A69] md:grid"
       >
         {buttonText}
-      </button>
+      </span>
     </div>
   );
 };

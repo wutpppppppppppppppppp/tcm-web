@@ -24,5 +24,12 @@ export const getI18nPath = (url: string, locale: string) => {
     return url;
   }
 
-  return `/${locale}${url}`;
+  return url === '/' ? `/${locale}` : `/${locale}${url}`;
 };
+
+/**
+ * A `tel:` link for a Thai number as the site writes it, such as `066-112-4917`
+ * or `0-2439-0298`: the trunk `0` becomes the `+66` country code.
+ */
+export const telHref = (displayNumber: string) =>
+  `tel:+66${displayNumber.replace(/\D/g, '').replace(/^0/, '')}`;

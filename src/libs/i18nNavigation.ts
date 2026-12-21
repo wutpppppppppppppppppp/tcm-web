@@ -8,4 +8,6 @@ export const routing = defineRouting({
   defaultLocale: AppConfig.defaultLocale,
 });
 
-export const { usePathname } = createNavigation(routing);
+// Locale-aware `Link` and router: they prefix `/en` only where it is needed, so
+// internal navigation never takes a redirect through the middleware.
+export const { Link, usePathname, useRouter } = createNavigation(routing);

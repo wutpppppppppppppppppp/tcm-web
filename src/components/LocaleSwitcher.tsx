@@ -2,8 +2,9 @@
 
 import type { ChangeEventHandler } from 'react';
 import { useLocale } from 'next-intl';
-import { useRouter } from 'next/navigation';
-import { routing, usePathname } from '@/libs/i18nNavigation';
+import { routing, usePathname, useRouter } from '@/libs/i18nNavigation';
+
+const LOCALE_NAMES: Record<string, string> = { th: 'ไทย', en: 'English' };
 
 export const LocaleSwitcher = () => {
   const router = useRouter();
@@ -11,8 +12,7 @@ export const LocaleSwitcher = () => {
   const locale = useLocale();
 
   const handleChange: ChangeEventHandler<HTMLSelectElement> = (event) => {
-    router.push(`/${event.target.value}${pathname}`);
-    router.refresh();
+    router.replace(pathname, { locale: event.target.value });
   };
 
   return (
@@ -20,11 +20,11 @@ export const LocaleSwitcher = () => {
       defaultValue={locale}
       onChange={handleChange}
       className="border border-gray-300 font-medium focus:outline-none focus-visible:ring"
-      aria-label="lang-switcher"
+      aria-label="Language / ภาษา"
     >
       {routing.locales.map(elt => (
-        <option key={elt} value={elt}>
-          {elt.toUpperCase()}
+        <option key={elt} value={elt} lang={elt}>
+          {LOCALE_NAMES[elt] ?? elt.toUpperCase()}
         </option>
       ))}
     </select>

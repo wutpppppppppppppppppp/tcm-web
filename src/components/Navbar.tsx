@@ -1,69 +1,39 @@
 'use client';
 
-import { useLocale } from 'next-intl';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { Link, usePathname } from '@/libs/i18nNavigation';
 
 type ClientComponentProps = {
   translations: Record<string, string>;
 };
 
+const NAV_ITEMS = [
+  { path: '/', key: 'home_link' },
+  { path: '/about', key: 'about_link' },
+  { path: '/catalog', key: 'catalog_link' },
+  { path: '/contact', key: 'contact_link' },
+] as const;
+
 export default function Navbar({ translations }: ClientComponentProps) {
+  // The path without its locale prefix.
   const currentPath = usePathname();
-  const locale = useLocale();
-
-  const isActive = (path: string) => {
-    const localizedPath = `/${locale}${path === '/' ? '' : path}`;
-
-    const nonLocalizedPath = path === '/' ? '/' : path;
-
-    return currentPath === localizedPath || currentPath === nonLocalizedPath;
-  };
-
-  const getLocalizedPath = (path: string) => `/${locale}${path === '/' ? '' : path}`;
 
   return (
     <>
-      <li>
-        <Link
-          href={getLocalizedPath('/')}
-          className={`nav ${
-            isActive('/') ? 'nav_hover' : 'text-gray-700'
-          }`}
-        >
-          {translations.home_link}
-        </Link>
-      </li>
-      <li>
-        <Link
-          href={getLocalizedPath('/about')}
-          className={`nav ${
-            isActive('/about') ? 'nav_hover' : 'text-gray-700'
-          }`}
-        >
-          {translations.about_link}
-        </Link>
-      </li>
-      <li>
-        <Link
-          href={getLocalizedPath('/catalog')}
-          className={`nav ${
-            isActive('/catalog') ? 'nav_hover' : 'text-gray-700'
-          }`}
-        >
-          {translations.catalog_link}
-        </Link>
-      </li>
-      <li>
-        <Link
-          href={getLocalizedPath('/contact')}
-          className={`nav ${
-            isActive('/contact') ? 'nav_hover' : 'text-gray-700'
-          }`}
-        >
-          {translations.contact_link}
-        </Link>
-      </li>
+      {NAV_ITEMS.map(({ path, key }) => {
+        const isActive = currentPath === path;
+
+        return (
+          <li key={path}>
+            <Link
+              href={path}
+              className={`nav ${isActive ? 'nav_hover' : 'text-gray-700'}`}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              {translations[key]}
+            </Link>
+          </li>
+        );
+      })}
     </>
   );
 }

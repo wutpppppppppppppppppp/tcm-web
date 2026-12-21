@@ -2,17 +2,19 @@ import type { Metadata, Viewport } from 'next';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, setRequestLocale } from 'next-intl/server';
+import { setRequestLocale } from 'next-intl/server';
 import localFont from 'next/font/local';
 import { notFound } from 'next/navigation';
 import { routing } from '@/libs/i18nNavigation';
+import { AppConfig } from '@/utils/AppConfig';
+import { getBaseUrl } from '@/utils/Helpers';
 import '@/styles/global.css';
 
+// Page titles, descriptions, canonical URLs and Open Graph cards come from
+// each page through `pageMetadata`; this only holds what every page shares.
 export const metadata: Metadata = {
-  title: 'ขายเคมีภัณฑ์ นำเข้าเคมีภัณฑ์ เคมีแหลมทองมาร์เกตติ้ง จำกัด',
-  description: 'ขายเคมีภัณฑ์ ทัลคัม กราไฟต์ แมกนีเซียมออกไซด์ เวอร์มิคูไลท์ เบนโทไนท์ จำหน่ายเคมีภัณฑ์ พร้อมจัดส่ง',
-  keywords: ['เคมีแหลมทองมาร์เกตติ้ง', 'ทัลคัม', 'กราไฟต์', 'แมกนีเซียมออกไซด์', 'เวอร์มิคูไลท์', 'เบนโทไนท์', 'ขายเคมีภัณฑ์', 'ขายเคมี', 'นำเข้าเคมีภัณฑ์', 'นำเข้าเคมี', 'ซื้อเคมี', 'ซื้อเคมีภัณฑ์'],
-  robots: 'index, follow',
+  metadataBase: new URL(getBaseUrl()),
+  title: AppConfig.name,
   icons: [
     {
       rel: 'icon',
@@ -42,25 +44,6 @@ export const metadata: Metadata = {
       url: '/tcm-icon.png', // Apple devices icon
     },
   ],
-  alternates: { canonical: 'https://thaichemicalmarketing.com', languages: { 'en-US': 'https://www.thaichemicalmarketing.com/en', 'th-TH': 'https://thaichemicalmarketing.com' } },
-  // how it looks when shared on social media
-  openGraph: {
-    title: 'ขายเคมีภัณฑ์ นำเข้าเคมีภัณฑ์ | เคมีแหลมทองมาร์เกตติ้ง จำกัด',
-    description: 'ขายเคมีภัณฑ์ ทัลคัม กราไฟต์ แมกนีเซียมออกไซด์ เวอร์มิคูไลท์ เบนโทไนท์ พร้อมจัดส่งทั่วประเทศ',
-    url: 'https://thaichemicalmarketing.com',
-    siteName: 'เคมีแหลมทองมาร์เกตติ้ง จำหน่ายเคมีภัณฑ์',
-    type: 'website',
-    images: [
-      {
-        url: 'https://thaichemicalmarketing.com/assets/og-image.jpg', // wait for the image to be uploaded
-        width: 1200,
-        height: 630,
-        alt: 'ขายเคมีภัณฑ์ - เคมีแหลมทองมาร์เกตติ้ง',
-      },
-    ],
-  },
-
-  metadataBase: new URL('https://thaichemicalmarketing.com'),
 };
 
 export function generateStaticParams() {
@@ -96,16 +79,12 @@ export default async function RootLayout(props: {
 
   setRequestLocale(locale);
 
-  // Using internationalization in Client Components
-  const messages = await getMessages();
-
   return (
-    <html lang={locale} title="ขายเคมีภัณฑ์ นำเข้าเคมีภัณฑ์ เคมีแหลมทองมาร์เกตติ้ง จำกัด | Thai Chemical Marketing Co., Ltd." className={anuphan.variable}>
+    <html lang={locale} className={anuphan.variable}>
       <body>
-        <NextIntlClientProvider
-          locale={locale}
-          messages={messages}
-        >
+        {/* Client components read only the locale; their copy is passed in as
+            props, so the message catalogue stays off the client. */}
+        <NextIntlClientProvider locale={locale} messages={null}>
           {props.children}
         </NextIntlClientProvider>
         <Analytics />

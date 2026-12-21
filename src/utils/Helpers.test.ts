@@ -16,5 +16,10 @@ describe('Helpers', () => {
 
       expect(getI18nPath(url, locale)).toMatch(/^\/fr/);
     });
+
+    it('should not add a trailing slash to the home page of a non-default language', () => {
+      expect(getI18nPath('/', 'en')).toBe('/en');
+      expect(getI18nPath('/', routing.defaultLocale)).toBe('/');
+    });
   });
 });
