@@ -6,9 +6,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev:spotlight": "spotlight server",
-    "dev:next": "next dev",
-    "dev": "run-p dev:*",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "build-stats": "cross-env ANALYZE=true npm run build",
@@ -23,8 +21,6 @@
   },
   "dependencies": {
     "@carbon/icons-react": "^11.94.0",
-    "@sentry/nextjs": "^11.28.0",
-    "@spotlightjs/spotlight": "^5.0.0",
     "@t3-oss/env-nextjs": "^0.13.11",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
@@ -70,7 +66,6 @@
     "husky": "^9.1.7",
     "jsdom": "^31.3.0",
     "lint-staged": "^17.7.1",
-    "npm-run-all": "^4.1.5",
     "postcss": "^8.5.35",
     "rimraf": "^6.1.5",
     "tailwindcss": "^3.4.19",
@@ -86,7 +81,6 @@
   },
   "overrides": {
     "katex": "^0.18.11",
-    "minimatch@^10": "^11.0.8",
     "tinypool": "^2.2.0"
   }
 }

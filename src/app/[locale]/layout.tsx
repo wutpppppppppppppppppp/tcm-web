@@ -99,12 +99,9 @@ export default async function RootLayout(props: {
   // Using internationalization in Client Components
   const messages = await getMessages();
 
-  // The `suppressHydrationWarning` attribute in <body> is used to prevent hydration errors caused by Sentry Overlay,
-  // which dynamically adds a `style` attribute to the body tag.
-
   return (
     <html lang={locale} title="ขายเคมีภัณฑ์ นำเข้าเคมีภัณฑ์ เคมีแหลมทองมาร์เกตติ้ง จำกัด | Thai Chemical Marketing Co., Ltd." className={anuphan.variable}>
-      <body suppressHydrationWarning>
+      <body>
         <NextIntlClientProvider
           locale={locale}
           messages={messages}
