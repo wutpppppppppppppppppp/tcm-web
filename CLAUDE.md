@@ -10,6 +10,8 @@ Next.js App Router marketing site for Thai Chemical Marketing Co., Ltd., deploye
 
 **There is no authentication.** Clerk and its entire `(auth)` route group — dashboard, sign-in, sign-up, user profile — were unlinked boilerplate scaffolding and have been removed. This is a public marketing site with no logged-in surface. Adding auth back means designing it, not restoring it.
 
+**There is no error monitoring.** Sentry and its configuration were removed; Vercel's deployment and runtime logs are the only record of production errors. Adding monitoring back means choosing a service, not restoring the boilerplate's setup.
+
 **Conventional commits are enforced** by the husky `commit-msg` hook via commitlint, and `npm run commit` walks you through one. This is kept for readability, not for releases — see [ADR 0001](docs/adr/0001-retire-semantic-release.md).
 
 **There is no release pipeline.** Deployments are identified by commit SHA in Vercel. The version in `package.json` is inert.

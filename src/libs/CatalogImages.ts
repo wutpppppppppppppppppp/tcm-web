@@ -1,6 +1,6 @@
 import { checkFileExists } from '@/utils/checkFileExists';
 
-export const PLACEHOLDER_IMAGE = '/placeholder.png';
+const PLACEHOLDER_IMAGE = '/placeholder.png';
 
 const MAX_GALLERY_IMAGES = 3;
 const GALLERY_EXTENSIONS = ['jpeg', 'png'] as const;
