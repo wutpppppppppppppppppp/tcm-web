@@ -7,6 +7,8 @@ import { CATALOG_LIST } from '@/constants/CatalogList';
 import { galleryImagesFor } from '@/libs/CatalogImages';
 import { getCatalogTranslation } from '@/libs/getCatalogProductMeta';
 import { routing } from '@/libs/i18nNavigation';
+import { pageMetadata } from '@/libs/Metadata';
+import { getBaseUrl, getI18nPath } from '@/utils/Helpers';
 
 type ProductDetailProps = {
   params: Promise<{ slug: string; locale: string }>;
@@ -27,25 +29,14 @@ export async function generateMetadata(props: ProductDetailProps): Promise<Metad
   const { locale, slug } = await props.params;
   const catalog = await getCatalogTranslation(locale);
   const product = catalog[slug];
-  return {
+  return pageMetadata({
+    locale,
+    path: `/catalog/${slug}`,
     title: product?.meta_title ?? catalog.meta_title,
     description: product?.meta_description ?? catalog.meta_description,
     keywords: product?.keywords ?? catalog.keywords,
-    openGraph: {
-      title: product?.meta_title ?? catalog.meta_title,
-      url: `https://thaichemicalmarketing.com/catalog/${encodeURIComponent(slug)}`,
-      description: product?.meta_description ?? catalog.meta_description,
-      siteName: 'เคมีแหลมทองมาร์เกตติ้ง จำหน่ายเคมีภัณฑ์',
-      type: 'website',
-      images: [
-        {
-          // Resolved against `metadataBase` from the root layout.
-          url: galleryImagesFor(slug)[0]!,
-          alt: product?.meta_title ?? catalog.meta_title,
-        },
-      ],
-    },
-  };
+    image: galleryImagesFor(slug)[0],
+  });
 }
 
 export default async function ProductDetail(props: ProductDetailProps) {
@@ -59,14 +50,15 @@ export default async function ProductDetail(props: ProductDetailProps) {
   return (
     <>
       <section className="mx-auto">
-        <h1>
+        {/* The product name below is this page's h1. */}
+        <div className="mb-6 text-lg font-bold lg:text-xl">
           {t('title')}
           <hr className="w-10 border-t-2 border-black"></hr>
-        </h1>
+        </div>
         <div className="container flex w-full flex-col items-start justify-center gap-10 md:flex-row">
           {/* Image Slider */}
           <div className="w-full max-w-sm md:w-1/3">
-            <ImageSlider images={validImages} />
+            <ImageSlider images={validImages} alt={t(`${slug}.name` as `${SlugKeys}.name`)} />
           </div>
 
           {/* Text Box */}
@@ -89,7 +81,10 @@ export default async function ProductDetail(props: ProductDetailProps) {
       </section>
 
       <section className="mx-auto grid gap-4">
-        <SocialBtn />
+        <SocialBtn
+          url={`${getBaseUrl()}${getI18nPath(`/catalog/${slug}`, locale)}`}
+          title={t(`${slug}.name` as `${SlugKeys}.name`)}
+        />
       </section>
     </>
   );

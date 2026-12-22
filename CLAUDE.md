@@ -33,7 +33,17 @@ The e2e suite builds and starts a production server itself. In CI the build alre
 
 `next-intl` with `localePrefix: 'as-needed'` and `th` as the default locale, so Thai routes are unprefixed and English routes carry `/en`. The locale is also negotiated from `Accept-Language`, which means an English browser hitting `/` is redirected to `/en`. Tests that assert on a locale must set the browser locale, not just the header.
 
+**Client components never receive the message catalogue.** The provider in the locale layout passes `messages={null}`; client components take their copy as props from a server parent. Passing messages again would put both locale files into every page's HTML.
+
+**Internal links go through `Link` from `@/libs/i18nNavigation`,** not `next/link`. It adds the `/en` prefix only where needed; a hand-built `/th/...` or unprefixed English href costs the visitor a redirect.
+
+**Every page builds its metadata with `pageMetadata` (`src/libs/Metadata.ts`).** It sets the canonical URL, hreflang alternates and Open Graph card from the page's own path. The locale layout deliberately sets none of these, because Next.js inherits them into pages that forget to, and an inherited canonical tells search engines the page is a duplicate of the home page.
+
 Translations are edited directly in `src/locales/en.json` and `src/locales/th.json`. Crowdin was removed — the organisation was suspended and translation sync had not been working — so both files are now maintained by hand. Keep their key sets identical; a key present in one and missing from the other surfaces as a raw key in the UI.
+
+## Security headers
+
+`next.config.ts` sends a Content-Security-Policy and the usual hardening headers on every route. The pages are static, so the CSP cannot use nonces and allows inline scripts; it still pins every other source to this origin, and `frame-src` to the Google Maps embed. Adding a third-party script, font, or embed means adding its origin there, or it is silently blocked. The CSP is only sent by production builds (`next dev` needs `eval`), so the e2e suite is what catches a violation. HSTS comes from Vercel.
 
 ## Environment
 

@@ -1,10 +1,12 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Image from 'next/image';
-import Link from 'next/link';
+import { Link } from '@/libs/i18nNavigation';
+import { pageMetadata } from '@/libs/Metadata';
 import tcm_bigbag from '@/public/assets/images/tcm-bigbag.jpg';
 import tcm_graphite from '@/public/assets/images/tcm-graphite.jpg';
 import tcm_talcum from '@/public/assets/images/tcm-talcum.jpg';
 import tcm_woodenpallet from '@/public/assets/images/tcm-woodenpallet.jpg';
+import { AppConfig } from '@/utils/AppConfig';
 
 // Each photo fills the content width of its `section`, capped by the global
 // section max-widths and the 1rem gutter below `lg`.
@@ -21,10 +23,12 @@ export async function generateMetadata(props: IAboutProps) {
     namespace: 'About',
   });
 
-  return {
-    title: t('meta_title'),
+  return pageMetadata({
+    locale,
+    path: '/about',
+    title: `${t('meta_title')} | ${AppConfig.name}`,
     description: t('meta_description'),
-  };
+  });
 }
 
 export default async function About(props: IAboutProps) {

@@ -1,19 +1,75 @@
 import { Currency, Email, Events, PhoneFilled, Shuttle, Store } from '@carbon/icons-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Image from 'next/image';
-import Link from 'next/link';
 import { CatalogCard } from '@/components/CatalogCard';
 import LandingSwiper from '@/components/LandingSwiper';
 import LineIcon from '@/components/LineIcon';
 import ProductSwiper from '@/components/ProductSwiper';
 import { CATALOG_LIST } from '@/constants/CatalogList';
 import { profileImageFor } from '@/libs/CatalogImages';
+import { Link } from '@/libs/i18nNavigation';
+import { pageMetadata } from '@/libs/Metadata';
 import tcm_warehouse from '@/public/assets/images/tcm-warehouse.jpg';
 import placeholder from '@/public/placeholder.png';
 import logo from '@/public/solid.webp';
+import { AppConfig } from '@/utils/AppConfig';
+import { getBaseUrl, telHref } from '@/utils/Helpers';
 
 type IIndexProps = {
   params: Promise<{ locale: string }>;
+};
+
+export async function generateMetadata(props: IIndexProps) {
+  const { locale } = await props.params;
+  const t = await getTranslations({ locale, namespace: 'Index' });
+
+  return pageMetadata({
+    locale,
+    path: '/',
+    title: t('meta_title'),
+    description: t('meta_description'),
+  });
+}
+
+/**
+ * Tells search engines who the business is and how to reach it, which is what
+ * a local supplier's results card is built from.
+ */
+const organizationJsonLd = async (locale: string) => {
+  const t = await getTranslations({ locale, namespace: 'Contact.contact_info' });
+  const baseUrl = getBaseUrl();
+
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': `${baseUrl}/#organization`,
+    'name': t('name.value'),
+    'alternateName': [AppConfig.name, 'Thai Chemical Marketing Co., Ltd.'],
+    'url': baseUrl,
+    'logo': `${baseUrl}/tcm-icon.png`,
+    'image': `${baseUrl}/assets/og-image.jpg`,
+    'email': t('email.value'),
+    'telephone': telHref(t('phone.value').split(',')[0]!).replace('tel:', ''),
+    'address': {
+      '@type': 'PostalAddress',
+      'streetAddress': locale === 'th' ? '409 ถนนสมเด็จเจ้าพระยา' : '409 Somdet Chao Phraya Road',
+      'addressLocality': locale === 'th' ? 'เขตคลองสาน' : 'Khlong San',
+      'addressRegion': locale === 'th' ? 'กรุงเทพมหานคร' : 'Bangkok',
+      'postalCode': '10600',
+      'addressCountry': 'TH',
+    },
+    'openingHoursSpecification': {
+      '@type': 'OpeningHoursSpecification',
+      'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      'opens': '08:00',
+      'closes': '17:00',
+    },
+    'hasMap': t('map.value'),
+    'sameAs': ['https://line.me/ti/p/~thai_chemical'],
+  };
+
+  // `<` is escaped so no string in the data can close the script element.
+  return JSON.stringify(data).replace(/</g, '\\u003c');
 };
 
 export default async function Index(props: IIndexProps) {
@@ -65,6 +121,11 @@ export default async function Index(props: IIndexProps) {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/dom-no-dangerously-set-innerhtml -- serialised and escaped above
+        dangerouslySetInnerHTML={{ __html: await organizationJsonLd(locale) }}
+      />
       <section className="flex w-full max-w-none justify-center px-0">
         <div className="hidden flex-col lg:flex lg:w-screen">
           <LandingSwiper translations={translations} />
@@ -75,8 +136,8 @@ export default async function Index(props: IIndexProps) {
                 <h2 className="m-0">{t('tel_title')}</h2>
               </div>
               <div className="flex flex-col">
-                <p className="m-0">{t('tel_one')}</p>
-                <p className="m-0">{t('tel_two')}</p>
+                <a className="m-0" href={telHref(t('tel_one'))}>{t('tel_one').replace(/,$/, '')}</a>
+                <a className="m-0" href={telHref(t('tel_two'))}>{t('tel_two')}</a>
               </div>
             </div>
             <div className="landing_contact">
@@ -84,7 +145,7 @@ export default async function Index(props: IIndexProps) {
                 <Email className="size-16 lg:size-8" size="32" />
                 <h2 className="m-0">{t('email_title')}</h2>
               </div>
-              <p>{t('email')}</p>
+              <a href={`mailto:${t('email')}`}>{t('email')}</a>
             </div>
             <div className="landing_contact">
               <div className="landing_contact_image">
@@ -105,7 +166,7 @@ export default async function Index(props: IIndexProps) {
         <div className="flex h-[calc(100vh-4rem)] w-full flex-col items-center justify-center bg-gradient-to-br from-[#3DB2A1] to-[#1D265C] text-center lg:hidden">
           <Image
             src={logo}
-            alt="tcm-logo"
+            alt={AppConfig.name}
             width={140}
             height={140}
             className="mb-10 opacity-90 brightness-0 invert"
@@ -222,12 +283,11 @@ export default async function Index(props: IIndexProps) {
             <div key={item} className="flex w-full flex-col border sm:w-60">
               <Image
                 src={`/assets/images/Powder-${item}.jpg`}
-                alt={`section_six_${item}_title_en`}
+                alt={t(`section_six_${item}_title_en` as `section_six_${ArticleKeys}_title_en`)}
                 className="h-auto w-full"
                 width={320}
                 height={320}
                 sizes="(min-width: 640px) 240px, calc(100vw - 2rem)"
-                title={`section_six_${item}_title_en`}
                 placeholder="blur"
                 blurDataURL={placeholder.src}
               />

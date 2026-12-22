@@ -66,7 +66,13 @@ const watchForFailures = (page: Page) => {
   page.on('console', (message: ConsoleMessage) => {
     // Resource-load failures are covered by the response listener above, with
     // the URL attached; the console message for them carries no detail.
-    if (message.type() === 'error' && !message.text().includes('Failed to load resource')) {
+    // The missing `/_vercel/` scripts above also log a refusal to run their
+    // 404 body once `nosniff` is set.
+    if (
+      message.type() === 'error'
+      && !message.text().includes('Failed to load resource')
+      && !message.text().includes('/_vercel/')
+    ) {
       pageErrors.push(message.text());
     }
   });
@@ -94,9 +100,62 @@ for (const locale of LOCALES) {
         expect(pageErrors).toEqual([]);
         expect(badResponses).toEqual([]);
       });
+
+      test(`${route} declares itself canonical and links its other language`, async ({ page, baseURL }) => {
+        await page.goto(route);
+
+        // Compared as parsed URLs: Next writes the site root without its slash.
+        const hrefOf = async (selector: string) => new URL((await page.locator(selector).getAttribute('href'))!).href;
+
+        expect(await hrefOf('link[rel="canonical"]')).toBe(new URL(route, baseURL).href);
+
+        for (const other of LOCALES) {
+          expect(await hrefOf(`link[rel="alternate"][hreflang="${other.code}"]`))
+            .toBe(new URL(routeFor(other.prefix, path), baseURL).href);
+        }
+
+        await expect(page.locator('h1')).not.toHaveCount(0);
+      });
     }
+
+    test('navigation links point straight at this locale, with no redirect', async ({ page }) => {
+      await page.goto(routeFor(locale.prefix, '/'));
+
+      const hrefs = await page.locator('nav a').evaluateAll(links => links.map(link => link.getAttribute('href')));
+
+      expect(hrefs.toSorted()).toEqual(PAGES.map(path => routeFor(locale.prefix, path)).toSorted());
+    });
   });
 }
+
+test.describe('search and security metadata', () => {
+  test.use({ locale: 'th-TH' });
+
+  test('the home page describes the business as structured data', async ({ page }) => {
+    await page.goto('/');
+
+    const jsonLd = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '{}');
+
+    expect(jsonLd['@type']).toBe('LocalBusiness');
+    expect(jsonLd.address.postalCode).toBe('10600');
+  });
+
+  test('pages are served with security headers', async ({ page }) => {
+    const response = await page.goto('/contact');
+    const headers = response!.headers();
+
+    expect(headers['content-security-policy']).toContain(`frame-ancestors 'none'`);
+    expect(headers['x-content-type-options']).toBe('nosniff');
+    expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
+  });
+
+  test('the translation catalogue is not shipped to the browser', async ({ page }) => {
+    const response = await page.goto('/about');
+
+    // A key from the home page that the about page never renders.
+    expect(await response!.text()).not.toContain('section_six_one_description');
+  });
+});
 
 test.describe('catalog detail pages', () => {
   test.use({ locale: 'th-TH' });
@@ -110,6 +169,7 @@ test.describe('catalog detail pages', () => {
       expect(response?.status()).toBe(200);
 
       await expect(page.locator('body')).toBeVisible();
+      await expect(page.locator('h1')).toHaveCount(1);
 
       expect(pageErrors).toEqual([]);
       expect(badResponses).toEqual([]);
@@ -151,5 +211,6 @@ test.describe('crawler endpoints', () => {
 
     expect(body).toContain('<urlset');
     expect(body).toContain('/en');
+    expect(body).toContain('hreflang="en"');
   });
 });

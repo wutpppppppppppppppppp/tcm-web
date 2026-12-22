@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import type { SlugKeys } from '@/constants/CatalogList';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import Link from 'next/link';
 import { CatalogCard } from '@/components/CatalogCard';
 import { CATALOG_LIST } from '@/constants/CatalogList';
 import { profileImageFor } from '@/libs/CatalogImages';
+import { Link } from '@/libs/i18nNavigation';
+import { pageMetadata } from '@/libs/Metadata';
 
 type ICatalogProps = {
   params: Promise<{ locale: string }>;
@@ -14,20 +15,13 @@ export async function generateMetadata(props: ICatalogProps): Promise<Metadata> 
   const { locale } = await props.params;
   const t = await getTranslations({ locale, namespace: 'Catalog' });
 
-  return {
+  return pageMetadata({
+    locale,
+    path: '/catalog',
     title: t('meta_title'),
     description: t('meta_description'),
-    keywords: [t('keywords')],
-    alternates: {
-      canonical: `https://thaichemicalmarketing.com/${locale}/catalog`,
-    },
-    openGraph: {
-      title: t('meta_title'),
-      description: t('meta_description'),
-      url: `https://thaichemicalmarketing.com/${locale}/catalog`,
-      type: 'website',
-    },
-  };
+    keywords: t('keywords'),
+  });
 }
 
 export default async function Portfolio(props: ICatalogProps) {

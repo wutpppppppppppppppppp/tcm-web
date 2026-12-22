@@ -22,10 +22,11 @@ export const BaseTemplate = (props: {
             width={100}
             height={100}
           />
-          <h1 className="text-gray-900">
+          {/* Shown on every page, so not a heading: each page has its own h1. */}
+          <p className="mb-6 text-lg font-bold text-gray-900 lg:text-xl">
             {AppConfig.name}
-          </h1>
-          <h2 className="text-xl">{t('description')}</h2>
+          </p>
+          <p className="text-xl font-bold">{t('description')}</p>
         </div>
       </header>
 
@@ -42,12 +43,6 @@ export const BaseTemplate = (props: {
 
       <footer className="border-t border-gray-300 py-8 text-center text-sm md:text-base">
         {`© Copyright ${COPYRIGHT_YEAR} ${AppConfig.name}. `}
-        {/*
-           * PLEASE READ THIS SECTION
-           * I'm an indie maker with limited resources and funds, I'll really appreciate if you could have a link to my website.
-           * The link doesn't need to appear on every pages, one link on one page is enough.
-           * For example, in the `About` page. Thank you for your support, it'll mean a lot to me.
-           */}
       </footer>
     </div>
   );

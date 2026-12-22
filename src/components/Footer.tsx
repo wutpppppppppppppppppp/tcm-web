@@ -9,11 +9,11 @@ export const Footer = async () => {
   return (
     <div className="footer flex min-h-80 flex-col gap-10 bg-[#263248] p-10 text-white md:flex-row">
       <div className="flex-1" id="description">
-        <h1>{t('description.title')}</h1>
+        <h2 className="mb-6 text-lg lg:text-xl">{t('description.title')}</h2>
         <p>{t('description.content')}</p>
       </div>
       <div className="flex-1" id="contact">
-        <h1>{t('contact.title')}</h1>
+        <h2 className="mb-6 text-lg lg:text-xl">{t('contact.title')}</h2>
         <ul>
           <li id="address" className="flex items-start">
             <i><LocationCompany className="mr-2 mt-1 size-4" /></i>
@@ -35,14 +35,14 @@ export const Footer = async () => {
 
       </div>
       <div className="flex flex-col items-center lg:items-start" id="line id">
-        <h1>
+        <h2 className="mb-6 text-lg lg:text-xl">
           {t('line.title')}
-        </h1>
+        </h2>
         <Image src={LineQR} alt="QR Code" width={200} height={200} />
         <p className="mt-2">
           {t.rich('line.content', {
             a: () => (
-              <a title="Line ID" href="https://line.me/ti/p/~thai_chemical">
+              <a title="Line ID" href="https://line.me/ti/p/~thai_chemical" className="text-white underline">
                 thai_chemical
               </a>
             ),

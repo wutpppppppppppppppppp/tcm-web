@@ -74,8 +74,15 @@ h3.product {
   @apply text-lg italic mb-1 max-w-none;
 }
 
+/* Darker shades of the brand teal and green: the originals (#42c5ab, #25a954)
+   fall below the 4.5:1 contrast body text needs on a white background. */
 a {
-  @apply text-[#42c5ab] hover:text-[#25A954] hover:cursor-pointer text-base font-bold;
+  @apply text-[#1B7A69] hover:text-[#1E7D3F] hover:cursor-pointer text-base font-bold;
+}
+
+/* A link inside running text needs more than colour to stand out. */
+p a {
+  @apply underline underline-offset-2;
 }
 
 a.about {
@@ -83,15 +90,15 @@ a.about {
 }
 
 a.product {
-  @apply text-[#42c5ab] hover:cursor-pointer text-base font-semibold;
+  @apply text-[#1B7A69] hover:cursor-pointer text-base font-semibold;
 }
 
 a.nav {
-  @apply py-2 hover:border-b-2 hover:border-[#25A954] md:px-4 text-base font-bold;
+  @apply py-2 hover:border-b-2 hover:border-[#1E7D3F] md:px-4 text-base font-bold;
 }
 
 a.nav_hover {
-  @apply border-b-2 border-[#25A954] text-[#25A954];
+  @apply border-b-2 border-[#1E7D3F] text-[#1E7D3F];
 }
 
 ul {
@@ -149,7 +156,8 @@ nav {
   transition: 1s 0.2s;
 }
 
-.share-btn:hover .text-share-btn {
+.share-btn:hover .text-share-btn,
+.share-btn:focus-within .text-share-btn {
   left: -100%;
 }
 
@@ -166,7 +174,8 @@ nav {
   transform: scale(0);
 }
 
-.share-btn:hover ul li a {
+.share-btn:hover ul li a,
+.share-btn:focus-within ul li a {
   transform: scale(1);
 }
 

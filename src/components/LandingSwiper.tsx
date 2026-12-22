@@ -55,6 +55,7 @@ export default function LandingSwiper({ translations }: ClientComponentProps) {
       autoplay={{
         delay: 3000,
         disableOnInteraction: false,
+        pauseOnMouseEnter: true,
       }}
     >
       <SwiperSlide>
