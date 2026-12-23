@@ -50,9 +50,11 @@ export function generateStaticParams() {
   return routing.locales.map(locale => ({ locale }));
 }
 export const viewport: Viewport = {
-  themeColor: 'black',
+  themeColor: '#ffffff',
   width: 'device-width',
   initialScale: 1,
+  // Exposes the notch and home-indicator insets the layout keeps clear of.
+  viewportFit: 'cover',
 };
 // Improve performance with local fonts
 const anuphan = localFont({

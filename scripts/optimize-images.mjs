@@ -21,16 +21,15 @@ const JPEG_QUALITY = 80;
 
 // Longest-edge caps, first match wins. Each is the largest rendered size at 2x.
 const CAPS = [
-  // LandingSwiper renders banners full-bleed (`w-screen`): a 1440px viewport at
-  // 2x already needs more pixels than the 2732px source, so never downscale.
+  // Not shown by the current design; kept at full size as sources.
   { pattern: /^banner-\d+\.png$/, maxEdge: 2880 },
-  // CatalogCard renders profiles at 250px; next/image requests 640w for 2x.
+  // Not shown by the current design either.
   { pattern: /_Profile\.png$/, maxEdge: 640 },
-  // ImageSlider renders gallery images at most `max-w-sm` (384px) wide; a 3:4
-  // portrait at 2x is 768x1024. The first one is also the product OG image.
+  // PhotoGallery renders these at most 520px wide, 1040 at 2x. The first one is
+  // also the product OG image.
   { pattern: /_\d+\.(?:jpe?g|png)$/, maxEdge: 1024 },
-  // Everything else: the home warehouse photo renders at 555px (1110 at 2x);
-  // the about-page photos render at their 1170px intrinsic width.
+  // Everything else: warehouse photos, at most 640px wide (1280 at 2x) beside
+  // text, and the sources are no larger than this.
   { pattern: /./, maxEdge: 1200 },
 ];
 
