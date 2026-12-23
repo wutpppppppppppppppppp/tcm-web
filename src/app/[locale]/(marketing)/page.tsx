@@ -1,17 +1,15 @@
-import { Currency, Email, Events, PhoneFilled, Shuttle, Store } from '@carbon/icons-react';
+import { ArrowRight, ChevronDown } from '@carbon/icons-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Image from 'next/image';
-import { CatalogCard } from '@/components/CatalogCard';
-import LandingSwiper from '@/components/LandingSwiper';
-import LineIcon from '@/components/LineIcon';
-import ProductSwiper from '@/components/ProductSwiper';
-import { CATALOG_LIST } from '@/constants/CatalogList';
-import { profileImageFor } from '@/libs/CatalogImages';
+import { CallButton, LineButton } from '@/components/ContactButtons';
+import { Phrases } from '@/components/Phrases';
+import { ProductPicture } from '@/components/ProductPicture';
+import { ARTICLES, getProducts } from '@/libs/Catalog';
+import { getContactDetails } from '@/libs/ContactDetails';
 import { Link } from '@/libs/i18nNavigation';
 import { pageMetadata } from '@/libs/Metadata';
-import tcm_warehouse from '@/public/assets/images/tcm-warehouse.jpg';
-import placeholder from '@/public/placeholder.png';
-import logo from '@/public/solid.webp';
+import building from '@/public/assets/images/tcm-warehouse.jpg';
+import pallets from '@/public/assets/images/tcm-woodenpallet.jpg';
 import { AppConfig } from '@/utils/AppConfig';
 import { getBaseUrl, telHref } from '@/utils/Helpers';
 
@@ -75,49 +73,14 @@ const organizationJsonLd = async (locale: string) => {
 export default async function Index(props: IIndexProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
-  const t = await getTranslations({
-    locale,
-    namespace: 'Index',
-  });
-
-  const translations = {
-    Banner_one_topic: t('banner_one_topic'),
-    Banner_one_description_one: t('banner_one_description_one'),
-    Banner_one_description_two: t('banner_one_description_two'),
-    Banner_one_description_three: t('banner_one_description_three'),
-    Banner_one_description_four: t('banner_one_description_four'),
-    Banner_one_description_five: t('banner_one_description_five'),
-    Banner_two_topic: t('banner_two_topic'),
-    Banner_two_description_one: t('banner_two_description_one'),
-    Banner_two_description_two: t('banner_two_description_two'),
-    Banner_two_description_three: t('banner_two_description_three'),
-    Banner_two_description_four: t('banner_two_description_four'),
-  };
-
-  const c = await getTranslations({
-    locale,
-    namespace: 'Catalog',
-  });
-
-  const translations_c = {
-    Talcum: c('Talcum.name'),
-    Graphite: c('Graphite.name'),
-    MgO: c('MgO.name'),
-    Vermiculite: c('Vermiculite.name'),
-    Bentonite: c('Bentonite.name'),
-    Ceramic: c('Ceramic.name'),
-    Food_chemical: c('Food_chemical.name'),
-    Swimming_pool: c('Swimming_pool.name'),
-  };
-
-  const articleItems = [
-    'one',
-    'two',
-    'three',
-    'four',
-  ];
-
-  type ArticleKeys = 'one' | 'two' | 'three' | 'four';
+  const [t, ui, about, card, contact, products] = await Promise.all([
+    getTranslations({ locale, namespace: 'Index' }),
+    getTranslations({ locale, namespace: 'Interface' }),
+    getTranslations({ locale, namespace: 'About' }),
+    getTranslations({ locale, namespace: 'CatalogCard' }),
+    getContactDetails(locale),
+    getProducts(locale),
+  ]);
 
   return (
     <>
@@ -126,180 +89,117 @@ export default async function Index(props: IIndexProps) {
         // eslint-disable-next-line react/dom-no-dangerously-set-innerhtml -- serialised and escaped above
         dangerouslySetInnerHTML={{ __html: await organizationJsonLd(locale) }}
       />
-      <section className="flex w-full max-w-none justify-center px-0">
-        <div className="hidden flex-col lg:flex lg:w-screen">
-          <LandingSwiper translations={translations} />
-          <div className="grid min-h-20 w-full grid-flow-row grid-cols-none justify-center divide-[#CCCCCC] bg-[#F4F4F4] p-4 lg:grid-cols-4 lg:grid-rows-none lg:justify-normal lg:divide-x">
-            <div className="landing_contact">
-              <div className="landing_contact_image">
-                <PhoneFilled className="size-16 lg:size-8" size="32" />
-                <h2 className="m-0">{t('tel_title')}</h2>
-              </div>
-              <div className="flex flex-col">
-                <a className="m-0" href={telHref(t('tel_one'))}>{t('tel_one').replace(/,$/, '')}</a>
-                <a className="m-0" href={telHref(t('tel_two'))}>{t('tel_two')}</a>
-              </div>
+
+      {/* From `lg` the photo runs to the window edge, cut on the slant of the logo. */}
+      <section className="relative">
+        <div className="wrap lg:flex lg:min-h-96 lg:items-center">
+          <div className="py-7 md:py-10 lg:w-1/2 lg:pr-6">
+            <h1 className="page-title md:text-[42px]">{t('hero_title')}</h1>
+            <p className="mt-3 max-w-[54ch] text-ink-soft md:mt-4 md:text-lg md:leading-[1.7]">{t('meta_description')}</p>
+            {/* Phones have the contact bar for this. */}
+            <div className="mt-6 hidden flex-wrap gap-3 md:flex">
+              <CallButton href={contact.phone.href} tone="solid">{`${ui('call')} ${contact.phone.display}`}</CallButton>
+              <LineButton href={contact.line.href} tone="outline">{`LINE: ${contact.line.display}`}</LineButton>
             </div>
-            <div className="landing_contact">
-              <div className="landing_contact_image">
-                <Email className="size-16 lg:size-8" size="32" />
-                <h2 className="m-0">{t('email_title')}</h2>
-              </div>
-              <a href={`mailto:${t('email')}`}>{t('email')}</a>
-            </div>
-            <div className="landing_contact">
-              <div className="landing_contact_image">
-                <Store className="size-16 lg:size-8" size="32" />
-                <h2 className="m-0">{t('address_title')}</h2>
-              </div>
-              <div className="flex flex-col">
-                <p className="m-0">{t('address_one')}</p>
-                <p className="m-0">{t('address_two')}</p>
-              </div>
-            </div>
-            <div className="hidden w-full flex-row px-8 lg:flex">
-              <LineIcon width="40" height="40" className="text-green-400" />
-            </div>
+            <p className="mt-3 text-[15px] tabular-nums text-ink-soft md:mt-4">{contact.hours}</p>
           </div>
         </div>
-
-        <div className="flex h-[calc(100vh-4rem)] w-full flex-col items-center justify-center bg-gradient-to-br from-[#3DB2A1] to-[#1D265C] text-center lg:hidden">
-          <Image
-            src={logo}
-            alt={AppConfig.name}
-            width={140}
-            height={140}
-            className="mb-10 opacity-90 brightness-0 invert"
-            preload
-            fetchPriority="high"
-          />
-          <h1 className="text-shadow mb-2 text-xl text-white">{t('banner_one_topic')}</h1>
-          <h1 className="text-shadow mb-4 text-xl text-white">
-            "
-            {t('banner_one_description_one')}
-            "
-          </h1>
-          <p className="text-shadow mb-2 text-lg font-bold text-white">{t('banner_one_description_two')}</p>
-          <p className="text-shadow mb-2 text-lg font-bold text-white">{t('banner_one_description_three')}</p>
-          <p className="text-shadow mb-2 text-lg font-bold text-white">{t('banner_one_description_four')}</p>
+        <div className="relative h-48 sm:h-72 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-1/2 lg:[clip-path:polygon(198px_0,100%_0,100%_100%,0_100%)]">
+          <Image src={pallets} alt={ui('photo_pallets')} fill preload placeholder="blur" sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-[50%_40%]" />
         </div>
       </section>
 
-      <section className="flex max-w-none flex-col items-center justify-center px-4 text-center lg:my-0">
-        <h1 className="flex flex-col items-center gap-2">
-          {t(`section_two_title`)}
-          <hr className="w-12 border-t-2 border-black"></hr>
-        </h1>
-        <p>{t(`section_two_description_one`)}</p>
-        <p>{t(`section_two_description_two`)}</p>
-        <p className="text-base font-bold">{t(`section_two_footer`)}</p>
-      </section>
-
-      <section className="max-w-none px-0">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 180">
-          <defs>
-            <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#3DB2A1" />
-              <stop offset="100%" stopColor="#1D265C" />
-            </linearGradient>
-          </defs>
-          <path fill="url(#gradient1)" fillOpacity="1" d="M0,20L60,24C120,28,240,36,360,46.7C480,57,600,69,720,74.7C840,80,960,80,1080,76C1200,72,1320,64,1380,59.3L1440,56L1440,180L1380,180C1320,180,1200,180,1080,180C960,180,840,180,720,180C600,180,480,180,360,180C240,180,120,180,60,180L0,180Z"></path>
-        </svg>
-        <div className="flex h-fit w-full flex-col flex-wrap items-center justify-center gap-12 bg-gradient-to-r from-[#3DB2A1] to-[#1D265C] pb-12 pt-8 lg:flex-row">
-          <div className="flex w-96 flex-col items-center text-center text-white">
-            <Events size="160" className="mb-8" />
-            <h2 className="mb-2">{t(`section_three_one_title`)}</h2>
-            <p className="px-6 font-normal">{t(`section_three_one_description`)}</p>
-          </div>
-          <div className="flex w-96 flex-col items-center text-center text-white">
-            <Currency size="160" className="mb-8" />
-            <h2 className="mb-2">{t(`section_three_two_title`)}</h2>
-            <p className="px-6 font-normal">{t(`section_three_two_description`)}</p>
-          </div>
-          <div className="flex w-96 flex-col items-center text-center text-white">
-            <Shuttle size="160" className="mb-8" />
-            <h2 className="mb-2">{t(`section_three_three_title`)}</h2>
-            <p className="px-6 font-normal">{t(`section_three_three_description`)}</p>
-          </div>
+      <section aria-labelledby="products" className="wrap pb-10 pt-8 md:pb-14 md:pt-9">
+        <div className="flex items-baseline justify-between gap-6">
+          <h2 id="products" className="section-title">{ui('our_products')}</h2>
+          <Link href="/catalog" className="text-link hidden shrink-0 md:inline">{ui('all_products')}</Link>
         </div>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120">
-          <defs>
-            <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#3DB2A1" />
-              <stop offset="100%" stopColor="#1D265C" />
-            </linearGradient>
-          </defs>
-          <path fill="url(#gradient2)" fillOpacity="1" d="M0,24L60,26.7C120,29,240,35,360,44C480,53,600,64,720,72C840,80,960,84,1080,81.3C1200,78,1320,69,1380,64L1440,60L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z"></path>
-        </svg>
-      </section>
-
-      <section className="h-fit w-full max-w-none lg:px-20">
-        <h1>
-          {t(`section_four_title`)}
-          <hr className="w-10 border-t-2 border-black"></hr>
-        </h1>
-        <div className="flex w-full justify-center">
-          <ProductSwiper
-            slides={CATALOG_LIST.map(slug => ({
-              key: slug,
-              content: (
-                <Link href={`/catalog/${slug}`} className="product">
-                  <CatalogCard title={translations_c[slug]} locale={locale} imgSrc={profileImageFor(slug)} />
-                </Link>
-              ),
-            }))}
-          />
-        </div>
-      </section>
-
-      <section className="max-w-none px-0">
-        <div className="flex h-fit w-full flex-row flex-wrap justify-center gap-10 bg-gradient-to-r from-[#1797C7] to-[#1D265C] px-10 py-16 text-white lg:gap-20 lg:px-20">
-          <div className="flex flex-col justify-center text-center lg:w-2/5">
-            <h1 className="mb-4">{t(`section_five_title`)}</h1>
-            <p>{t(`section_five_description_one`)}</p>
-            <p>{t(`section_five_description_two`)}</p>
-            <p className="font-bold">{t(`section_five_description_three`)}</p>
-          </div>
-          <Image className="w-[34.6875rem]" src={tcm_warehouse} alt="โกดัง" title="โกดัง" placeholder="blur" sizes="(min-width: 640px) 555px, calc(100vw - 5rem)" />
-        </div>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 120">
-          <defs>
-            <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#1797C7" />
-              <stop offset="100%" stopColor="#1D265C" />
-            </linearGradient>
-          </defs>
-          <path fill="url(#gradient3)" fillOpacity="1" d="M0,24L60,26.7C120,29,240,35,360,44C480,53,600,64,720,72C840,80,960,84,1080,81.3C1200,78,1320,69,1380,64L1440,60L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z"></path>
-        </svg>
-      </section>
-
-      <section className="max-w-none lg:px-20">
-        <h1>
-          {t(`section_six_title`)}
-          <hr className="w-10 border-t-2 border-black"></hr>
-        </h1>
-        <div className="flex h-fit flex-wrap justify-center gap-8">
-          {articleItems.map(item => (
-            <div key={item} className="flex w-full flex-col border sm:w-60">
-              <Image
-                src={`/assets/images/Powder-${item}.jpg`}
-                alt={t(`section_six_${item}_title_en` as `section_six_${ArticleKeys}_title_en`)}
-                className="h-auto w-full"
-                width={320}
-                height={320}
-                sizes="(min-width: 640px) 240px, calc(100vw - 2rem)"
-                placeholder="blur"
-                blurDataURL={placeholder.src}
-              />
-              <div className="p-3">
-                <h2>{t(`section_six_${item}_title_th` as `section_six_${ArticleKeys}_title_th`)}</h2>
-                <h2>{t(`section_six_${item}_title_en` as `section_six_${ArticleKeys}_title_en`)}</h2>
-                <p>
-                  {t(`section_six_${item}_description` as `section_six_${ArticleKeys}_description`)}
-                </p>
-              </div>
-            </div>
+        <ul className="mt-4 border-t border-line md:mt-5 md:grid md:grid-cols-2 md:border-l lg:grid-cols-4">
+          {products.map(product => (
+            <li key={product.slug} className="border-b border-line md:border-r">
+              <Link href={product.href} className="group flex h-full items-center gap-4 py-3 active:bg-wash md:flex-col md:items-stretch md:gap-0 md:py-0">
+                <div className="relative size-[88px] shrink-0 overflow-hidden bg-wash md:aspect-[3/2] md:size-auto">
+                  <ProductPicture product={product} size="card" sizes="(min-width: 1024px) 300px, (min-width: 768px) 50vw, 88px" />
+                </div>
+                <div className="min-w-0 flex-1 md:border-t md:border-line md:px-4 md:pb-5 md:pt-3.5">
+                  <h3 className="text-[17px] font-semibold leading-[1.45] group-hover:text-brand md:text-lg md:leading-[1.45]">{product.name}</h3>
+                  <p lang={product.altLang} className="text-sm leading-normal text-ink-soft">{product.altName}</p>
+                  <p className="mt-1.5 text-[15px] leading-[1.55] md:mt-2.5">
+                    <span className="sr-only">{`${ui('used_in')}: `}</span>
+                    <Phrases parts={product.uses} separator="," />
+                  </p>
+                </div>
+              </Link>
+            </li>
           ))}
+        </ul>
+        <Link href="/catalog" className="text-link mt-3 flex min-h-11 items-center gap-2 md:hidden">
+          {ui('all_products')}
+          <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </section>
+
+      <section aria-label={about('about_footer_one')} className="border-y border-line bg-wash">
+        <div className="wrap">
+          <div className="divide-y divide-line md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
+            {(['one', 'two', 'three'] as const).map(key => (
+              <div key={key} className="py-6 md:px-8 md:py-9 md:first:pl-0 md:last:pr-0">
+                <h2 className="text-lg font-semibold leading-[1.45] md:text-xl md:leading-[1.45]">{t(`section_three_${key}_title`)}</h2>
+                <p className="mt-2 text-[15px] leading-[1.75] text-ink-soft">{t(`section_three_${key}_description`)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="office" className="wrap grid gap-x-14 gap-y-6 py-12 md:py-16 lg:grid-cols-[7fr_6fr] lg:items-center">
+        <Image src={building} alt={ui('photo_building')} placeholder="blur" sizes="(min-width: 1024px) 640px, 100vw" className="h-auto w-full" />
+        <div>
+          <h2 id="office" className="section-title text-balance"><Phrases parts={t('section_five_title').split(' ')} /></h2>
+          <p className="mt-4">{`${t('section_five_description_one')} ${t('section_five_description_two')}`}</p>
+          <p className="mt-3">{t('section_five_description_three')}</p>
+          <dl className="mt-6 border-b border-line">
+            <div className="border-t border-line py-3">
+              <dt className="text-[15px] text-ink-soft">{ui('industries')}</dt>
+              <dd>{(['two', 'three', 'four'] as const).map(key => t(`banner_one_description_${key}`)).join(', ')}</dd>
+            </div>
+            <div className="border-t border-line py-3">
+              <dt className="text-[15px] text-ink-soft">{t('address_title')}</dt>
+              <dd>{contact.address}</dd>
+            </div>
+          </dl>
+          <p className="mt-5 font-semibold">{t('section_two_footer')}</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="articles" className="border-t border-line">
+        <div className="wrap grid gap-x-14 gap-y-4 py-12 md:py-16 lg:grid-cols-[1fr_2.6fr]">
+          <h2 id="articles" className="section-title">{t('section_six_title')}</h2>
+          <div className="border-b border-line">
+            {ARTICLES.map(({ slug, key }) => {
+              const titles = { th: t(`${key}_title_th`), en: t(`${key}_title_en`) };
+              const [title, altTitle, altLang] = locale === 'th' ? [titles.th, titles.en, 'en'] : [titles.en, titles.th, 'th'];
+
+              return (
+                <details key={slug} className="group border-t border-line">
+                  <summary className="flex min-h-[60px] cursor-pointer list-none items-center gap-4 py-3 hover:text-brand [&::-webkit-details-marker]:hidden">
+                    <h3 className="flex-1 text-lg font-semibold leading-normal">
+                      {title}
+                      <span lang={altLang} className="ml-3 inline-block text-[15px] font-normal text-ink-soft">{altTitle}</span>
+                    </h3>
+                    <ChevronDown size={20} aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+                  </summary>
+                  <div className="max-w-[72ch] pb-6">
+                    <p>{t(`${key}_description`)}</p>
+                    <Link href={`/catalog/${slug}`} className="text-link mt-2 inline-flex min-h-11 items-center gap-2">
+                      {`${card('view_details')}: ${title}`}
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                  </div>
+                </details>
+              );
+            })}
+          </div>
         </div>
       </section>
     </>

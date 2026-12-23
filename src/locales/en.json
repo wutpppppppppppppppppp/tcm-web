@@ -1,7 +1,7 @@
 {
   "RootLayout": {
     "home_link": "Home",
-    "about_link": "About Us",
+    "about_link": "About us",
     "catalog_link": "Catalog",
     "contact_link": "Contact",
     "sign_in_link": "Sign In",
@@ -15,9 +15,9 @@
     "meta_title": "Thai Chemical Marketing Co., Ltd. - Industrial Chemical Products Distribution",
     "banner_one_topic": "Thai Chemical Marketing Co., Ltd.",
     "banner_one_description_one": "Import and Distribution of Chemical Products",
-    "banner_one_description_two": "Pharmaceutical Manufacturing Industry",
-    "banner_one_description_three": "Paper Manufacturing Industry",
-    "banner_one_description_four": "Agricultural Industry",
+    "banner_one_description_two": "Pharmaceutical manufacturing industry",
+    "banner_one_description_three": "paper manufacturing industry",
+    "banner_one_description_four": "agricultural industry",
     "banner_one_description_five": "Paper Industry",
     "banner_two_topic": "Industrial Chemical Center",
     "banner_two_description_one": "Quality Chemicals, Fast Delivery, Fair Prices",
@@ -37,16 +37,16 @@
     "section_two_description_one": "Operating in import and distribution of all types of chemicals, industrial chemicals",
     "section_two_description_two": "and other chemical-using businesses with fair prices and friendly service",
     "section_two_footer": "Free consultation from chemical experts!",
-    "section_three_one_title": "Over 30 Years of Chemical Industry Experience",
+    "section_three_one_title": "Over 30 years of chemical industry experience",
     "section_three_one_description": "We have expertise and experience in industrial chemicals, ready to provide sincere consultation for sustainable business results and customer confidence in our products",
-    "section_three_two_title": "Fair Prices",
+    "section_three_two_title": "Fair prices",
     "section_three_two_description": "Wholesale and retail chemical sales with friendly prices regardless of order size, providing quality chemicals and friendly service because we prioritize equal customer rights",
-    "section_three_three_title": "Fast Delivery Service",
+    "section_three_three_title": "Fast delivery service",
     "section_three_three_description": "We offer appropriate chemical delivery services to meet diverse customer needs, regardless of location, with express delivery available for manufacturers",
     "section_four_title": "Recommended Products",
     "section_five_title": "Thai Chemical Marketing Co., Ltd. Head Office",
     "section_five_description_one": "Recommending industrial chemicals and chemicals for businesses",
-    "section_five_description_two": "Such as hotels, farms, swimming pools, foundries, drilling, sound absorption chemicals, fire prevention, home decoration, wastewater treatment chemicals, etc. We care about quality and distribute chemical products meeting international standards",
+    "section_five_description_two": "such as hotels, farms, swimming pools, foundries, drilling, sound absorption chemicals, fire prevention, home decoration, wastewater treatment chemicals, etc. We care about quality and distribute chemical products meeting international standards",
     "section_five_description_three": "Consultation on various chemical uses, express delivery for manufacturers, nationwide delivery available",
     "section_six_title": "Articles",
     "section_six_one_title_th": "ผงแป้งทัลคัม",
@@ -60,7 +60,8 @@
     "section_six_three_description": "A mineral containing various nutrients such as potassium, phosphorus, magnesium, and calcium. Lightweight, water-insoluble, good water retention and absorption, excellent root insulation. Can absorb nutrients and release them gradually, compatible with other growing media. Often used in soil preparation for plants, flowers, ornamentals, cacti, or hydroponic vegetables.",
     "section_six_four_title_th": "แมกนีเซียมออกไซด์",
     "section_six_four_title_en": "Magnesium oxide",
-    "section_six_four_description": "A white solid mineral, a metal oxide compound of magnesium. When dissolved in water, it creates an alkaline solution. Has many applications in industry, medicine, food, and agriculture, such as heat insulation materials, cement components for fire-resistant bricks, rubber manufacturing, petrochemicals, and cleaning agents."
+    "section_six_four_description": "A white solid mineral, a metal oxide compound of magnesium. When dissolved in water, it creates an alkaline solution. Has many applications in industry, medicine, food, and agriculture, such as heat insulation materials, cement components for fire-resistant bricks, rubber manufacturing, petrochemicals, and cleaning agents.",
+    "hero_title": "Importer and distributor of chemicals for industrial use"
   },
   "Footer": {
     "description": {
@@ -68,7 +69,7 @@
       "content": "The company sells chemicals for industry, wastewater treatment chemicals, cleaning chemicals. It operates a business importing and distributing all types of chemicals, chemicals for industry, and other activities that use chemicals. Monday to Friday 08:00 - 17:00"
     },
     "contact": {
-      "title": "Contact Us",
+      "title": "Contact us",
       "address": "409 Somdet Chao Phraya Road, Khlong San Subdistrict, Khlong San District, Bangkok 10600, Thailand",
       "phone": "066-112-4917, 085-921-7197, 081-481-4917, 02-439-0298",
       "mail": "peangjanpiya@gmail.com",
@@ -80,13 +81,13 @@
     }
   },
   "About": {
-    "meta_title": "About Us",
+    "meta_title": "About us",
     "meta_description": "Company selling industrial chemicals, wastewater treatment chemicals, cleaning chemicals. Wholesale price, fast delivery, and friendly service.",
     "about_paragraph": "Operating in import and distribution of all types of chemicals, industrial chemicals, and other chemical-using businesses such as hotels, farms, swimming pools, foundries, drilling, sound absorption chemicals, fire prevention, home decoration, wastewater treatment chemicals, etc. Suitable for all types of industries. We have customers both inside and outside industrial estates and general customers.",
     "about_footer_one": "With fair prices and friendly service, customers have long trusted in our products",
     "about_footer_two": "With fast delivery service to meet diverse customer needs",
     "about_footer_three": "Recommended company for industrial chemicals, lubricant chemicals, animal feed chemicals, water treatment chemicals at",
-    "location_title": "Company Location",
+    "location_title": "Company location",
     "location": "409 Somdet Chao Phraya, Khlong San, Khlong San, Bangkok 10600",
     "tel_title": "Tel",
     "tel": "085-921-7197, 081-481-4917, 02-439-0298, 02-438-3412",
@@ -99,7 +100,7 @@
       "meta_description": "Over 30 years of experience in chemicals."
     },
     "product": {
-      "meta_title": "Products and Services",
+      "meta_title": "Products and services",
       "meta_description": "Sales and import of high-quality chemical products.",
       "description_one": "Selling chemicals for industrial factories, industrial chemicals.",
       "description_two": "Selling agricultural chemicals, herbicides, insecticides, fungicides, and food supplements.",
@@ -127,7 +128,7 @@
   "Catalog": {
     "meta_title": "Industrial Product Catalog | Thai Chemical Marketing Co., Ltd.",
     "meta_description": "High-quality industrial chemical products, including talcum powder and raw materials for ceramics, rubber, plastics, and paper industries.",
-    "title": "Product Catalog",
+    "title": "Product catalog",
     "description": "All products of Thai Chemical Marketing Co., Ltd. for industrial use.",
     "keywords": "Talcum Powder, Bentonite, Graphite, Magnesium Oxide, Vermiculite, Ceramic Powder, Calcium Carbonate, Industrial Chemicals Thailand",
     "Talcum": {
@@ -210,9 +211,9 @@
     "meta_title": "Contact Us",
     "meta_description": "Contact details for Thai Chemical Marketing Co., Ltd",
     "contact_info": {
-      "title": "Contact Us",
+      "title": "Contact us",
       "name": {
-        "title": "Business Name",
+        "title": "Business name",
         "value": "Thai Chemical Marketing Co., Ltd"
       },
       "address": {
@@ -221,11 +222,11 @@
       },
       "phone": {
         "title": "Phone",
-        "value": "06-6112-4917, 08-5921-7197, 08-1481-4917, 0-2439-0298"
+        "value": "066-112-4917, 085-921-7197, 081-481-4917, 02-439-0298"
       },
       "fax": {
         "title": "Fax",
-        "value": "0-2438-3412"
+        "value": "02-438-3412"
       },
       "line_id": {
         "title": "Line ID",
@@ -237,10 +238,10 @@
       },
       "website": {
         "title": "Website",
-        "value": "Coming soon"
+        "value": "https://www.thaichemicalmarketing.com/"
       },
       "office_hours": {
-        "title": "Office Hours",
+        "title": "Office hours",
         "value": "Monday-Friday 08:00-17:00"
       },
       "map": {
@@ -249,13 +250,67 @@
       }
     },
     "image": {
-      "title": "Business Image",
+      "title": "Business images",
       "title1": "Thai Chemical Marketing Co., Ltd.",
-      "title2": "Importer and Distributor of Chemicals",
-      "title3": "For Industrial Use"
+      "title2": "Importer and distributor of chemicals",
+      "title3": "For industrial use"
     }
   },
   "CatalogCard": {
-    "view_details": "View Details"
+    "view_details": "View details"
+  },
+  "Interface": {
+    "skip": "Skip to content",
+    "main_nav": "Main menu",
+    "language": "Language",
+    "quick_contact": "Quick contact",
+    "call": "Call",
+    "call_us": "Call us",
+    "add_line": "Add us on LINE",
+    "line_qr": "QR code to add our LINE account",
+    "scan_line": "Scan to add us on LINE",
+    "our_products": "Our products",
+    "all_products": "All products",
+    "other_products": "Other products",
+    "also_sold": "We also sell",
+    "used_in": "Used in",
+    "product": "Product",
+    "details": "Details",
+    "about_mineral": "About the mineral",
+    "what_we_do": "What we do",
+    "industries": "Industries",
+    "search": "Search products",
+    "search_hint": "e.g. talcum, foundry, wastewater",
+    "clear_search": "Clear search",
+    "found": "{count} found",
+    "none_found": "Nothing here matches “{query}”",
+    "none_but_sold": "“{query}” is on our list of other products",
+    "ask_anyway": "Ask us directly by phone or LINE.",
+    "ask_about": "Ask about {name}",
+    "breadcrumb": "Breadcrumb",
+    "photos": "Product photos",
+    "photo": "Photo {number}",
+    "company_facts": "Company facts",
+    "experience": "Experience",
+    "by_industry": "Products by industry",
+    "delivery_areas": "Delivery areas",
+    "show_all": "Show all",
+    "show_less": "Show less",
+    "open_map": "Open in Google Maps",
+    "photo_warehouse": "Inside the company warehouse",
+    "photo_building": "The company office and warehouse building",
+    "photo_pallets": "Sacks of product stacked on pallets in the warehouse",
+    "photo_bigbags": "Bulk bags of product in the warehouse"
+  },
+  "Sectors": {
+    "ceramics": "Ceramics",
+    "rubber": "Rubber & plastics",
+    "paper": "Paper",
+    "cosmetics": "Cosmetics",
+    "metal": "Foundry & steel",
+    "heat": "Refractory & insulation",
+    "battery": "Batteries & pencils",
+    "farming": "Growing & animal feed",
+    "water": "Wastewater & pools"
   }
 }

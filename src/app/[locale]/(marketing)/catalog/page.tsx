@@ -1,10 +1,8 @@
 import type { Metadata } from 'next';
-import type { SlugKeys } from '@/constants/CatalogList';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { CatalogCard } from '@/components/CatalogCard';
-import { CATALOG_LIST } from '@/constants/CatalogList';
-import { profileImageFor } from '@/libs/CatalogImages';
-import { Link } from '@/libs/i18nNavigation';
+import { CatalogSearch } from '@/components/CatalogSearch';
+import { getProducts } from '@/libs/Catalog';
+import { getContactDetails } from '@/libs/ContactDetails';
 import { pageMetadata } from '@/libs/Metadata';
 
 type ICatalogProps = {
@@ -27,45 +25,48 @@ export async function generateMetadata(props: ICatalogProps): Promise<Metadata> 
 export default async function Portfolio(props: ICatalogProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
-  const t = await getTranslations({
-    locale,
-    namespace: 'Catalog',
-  });
+  const [t, ui, card, aboutTh, aboutEn, about, contact, products] = await Promise.all([
+    getTranslations({ locale, namespace: 'Catalog' }),
+    getTranslations({ locale, namespace: 'Interface' }),
+    getTranslations({ locale, namespace: 'CatalogCard' }),
+    getTranslations({ locale: 'th', namespace: 'About' }),
+    getTranslations({ locale: 'en', namespace: 'About' }),
+    getTranslations({ locale, namespace: 'About' }),
+    getContactDetails(locale),
+    getProducts(locale),
+  ]);
 
   return (
     <>
-      <section className="mx-auto">
-        <h1>
-          {t('title')}
-          <hr className="w-10 border-t-2 border-black"></hr>
-        </h1>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {CATALOG_LIST.map((index, position) => (
-            <Link
-              key={index}
-              href={`/catalog/${index}`}
-              className="product"
-            >
-              <CatalogCard
-                title={t(`${index}.name` as `${SlugKeys}.name`)}
-                locale={locale}
-                imgSrc={profileImageFor(index)}
-                // Two columns below `sm`, so a card is about half the viewport.
-                sizes="(min-width: 640px) 250px, 50vw"
-                // The first row is above the fold on every breakpoint.
-                preload={position < 2}
-              />
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto">
-        <h1>
-          {t('keywords')}
-          <hr className="w-10 border-t-2 border-black"></hr>
-        </h1>
-      </section>
+      <div className="wrap pt-7 md:pt-10">
+        <h1 className="page-title">{t('title')}</h1>
+        <p className="mt-2 max-w-[60ch] text-ink-soft">{t('description')}</p>
+      </div>
+      <CatalogSearch
+        products={products}
+        alsoSold={{
+          title: ui('also_sold'),
+          text: about('footer'),
+          searchText: `${aboutTh('footer')} ${aboutEn('footer')}`,
+        }}
+        labels={{
+          search: ui('search'),
+          hint: ui('search_hint'),
+          clear: ui('clear_search'),
+          // Filled in as the visitor types.
+          found: ui.raw('found'),
+          none: ui.raw('none_found'),
+          noneButSold: ui.raw('none_but_sold'),
+          askAnyway: ui('ask_anyway'),
+          call: ui('call'),
+          product: ui('product'),
+          usedIn: ui('used_in'),
+          details: ui('details'),
+          view: card('view_details'),
+        }}
+        phone={contact.phone}
+        line={contact.line}
+      />
     </>
   );
 };
